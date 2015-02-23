@@ -1,0 +1,56 @@
+# baasicArticleSettingsService
+
+
+
+
+
+* * *
+
+### baasicArticleSettingsService.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the article settings resource.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.get()
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleSettingsService.update() 
+
+Returns a promise that is resolved once the update article settings action has been performed.
+
+
+**Example**:
+```js
+// Existing resource is a resource previously fetched using get action.
+existingResource.allowArchive = true;
+baasicArticleRatingsService.update(existingResource)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+
+* * *
+
+*(c) 2015 Mono-Software*
+
+**Author:** Mono-Software
+
+**License:** MIT 
+
+**Overview:** Article settings service.
+
+

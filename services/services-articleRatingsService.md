@@ -1,0 +1,140 @@
+# baasicArticleRatingsService
+
+
+
+
+
+* * *
+
+### baasicArticleRatingsService.find() 
+
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article rating resources.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.find({
+  pageNumber : 1,
+  pageSize : 10,
+  orderBy : "article.title",
+  orderDirection : "desc",
+  search : "searchTerm"
+})
+.success(function (collection) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});    
+```
+
+
+### baasicArticleRatingsService.findByUser() 
+
+Returns a promise that is resolved once the findByUser action has been performed. Success response returns a list of article rating resources.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.find("userName", {
+  pageNumber : 1,
+  pageSize : 10,
+  orderBy : "article.title",
+  orderDirection : "desc"
+})
+.success(function (collection) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});    
+```
+
+
+### baasicArticleRatingsService.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the article rating resource.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.get("uniqueID")
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleRatingsService.create() 
+
+Returns a promise that is resolved once the create article rating action has been performed.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.create({
+  articleId : "articleId",
+  rating : 5,
+  userId : "userId"
+})
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleRatingsService.update() 
+
+Returns a promise that is resolved once the update article rating action has been performed.
+
+
+**Example**:
+```js
+// Existing resource is a resource previously fetched using get action.
+existingResource.rating = 4;
+baasicArticleRatingsService.update(existingResource)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleRatingsService.remove() 
+
+Returns a promise that is resolved once the remove article rating action has been performed. If the action is successfully completed the article rating resource is permanently removed from the system.
+
+
+**Example**:
+```js
+// Existing resource is a resource previously fetched using get action.				 
+baasicArticleRatingsService.remove(existingResource)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+
+* * *
+
+*(c) 2015 Mono-Software*
+
+**Author:** Mono-Software
+
+**License:** MIT 
+
+**Overview:** Article ratings service.
+
+

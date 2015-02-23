@@ -1,0 +1,75 @@
+# baasicArticleRatingsRouteService
+
+
+
+
+
+* * *
+
+### baasicArticleRatingsRouteService.find() 
+
+Parses find article rating route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing resource properties using the phrase or query search.- `page` - A value used to set the page size, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicArticleRatingsRouteService.find.expand({searchQuery: "searchTerm"});               
+```
+
+
+### baasicArticleRatingsRouteService.findByUser() 
+
+Parses findByUser article rating route which can be expanded with additional options. Supported items are: - `username` - A value that uniquely identifies a user which has created an article rating.- `page` - A value used to set the page size, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicArticleRatingsRouteService.find.expand({username: "username"});               
+```
+
+
+### baasicArticleRatingsRouteService.get() 
+
+Parses get article rating route which must be expanded with the Id of the previously created resource in the system. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicArticleRatingsRouteService.get.expand({id: "uniqueID"});               
+```
+
+
+### baasicArticleRatingsRouteService.create() 
+
+Parses create article rating route; this URI template does not expose any additional options.
+
+
+**Example**:
+```js
+baasicArticleRatingsRouteService.create.expand({});              
+```
+
+
+### baasicArticleRatingsRouteService.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [github](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+uriTemplateService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+```
+
+
+
+* * *
+
+*(c) 2015 Mono-Software*
+
+**Author:** Mono-Software
+
+**License:** MIT 
+
+**Overview:** Article ratings route service.
+
+
