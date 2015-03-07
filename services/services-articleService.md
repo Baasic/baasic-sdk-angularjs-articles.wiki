@@ -309,7 +309,7 @@ Returns a promise that is resolved once the update article rating action has bee
 ```js
 // Existing resource is a resource previously fetched using get action.
 existingResource.rating = 4;
-baasicArticleRatingsService.update(existingResource)
+baasicArticleService.update(existingResource)
 .success(function (data) {
   // perform success action here
 })
@@ -327,7 +327,7 @@ Returns a promise that is resolved once the remove article rating action has bee
 **Example**:
 ```js
 // Existing resource is a resource previously fetched using get action.				 
-baasicArticleRatingsService.remove(existingResource)
+baasicArticleService.remove(existingResource)
 .success(function (data) {
   // perform success action here
 })
@@ -345,7 +345,7 @@ Returns a promise that is resolved once the removeAll article rating action has 
 **Example**:
 ```js
 // Existing resource is a resource previously fetched using get action.				 
-baasicArticleRatingsService.remove(existingResource)
+baasicArticleService.remove(existingResource)
 .success(function (data) {
   // perform success action here
 })

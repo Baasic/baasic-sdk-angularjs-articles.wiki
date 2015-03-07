@@ -13,7 +13,7 @@ Parses get article settings route; this URI template doesn't expose any addition
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.permissions.get.expand({id: "articleId"});               
+baasicArticleSettingsRouteService.permissions.get.expand({id: "articleId"});               
 ```
 
 
@@ -24,7 +24,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-uriTemplateService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleSettingsRouteService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
 ```
 
 

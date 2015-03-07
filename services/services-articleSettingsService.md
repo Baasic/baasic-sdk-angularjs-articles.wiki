@@ -13,7 +13,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleRatingsService.get()
+baasicArticleSettingsService.get()
 .success(function (data) {
   // perform success action here
 })
@@ -32,7 +32,7 @@ Returns a promise that is resolved once the update article settings action has b
 ```js
 // Existing resource is a resource previously fetched using get action.
 existingResource.allowArchive = true;
-baasicArticleRatingsService.update(existingResource)
+baasicArticleSettingsService.update(existingResource)
 .success(function (data) {
   // perform success action here
 })

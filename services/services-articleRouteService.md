@@ -68,7 +68,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-uriTemplateService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleRouteService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
 ```
 
 
@@ -79,7 +79,7 @@ Parses find article rating route which can be expanded with additional options. 
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.ratings.find.expand({articleId`: "uniqueID"});               
+baasicArticleRouteService.ratings.find.expand({articleId`: "uniqueID"});               
 ```
 
 
@@ -90,7 +90,7 @@ Parses findByUser article rating route which can be expanded with additional opt
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.ratings.findByUsername.expand({articleId: "uniqueID", username: "username"});               
+baasicArticleRouteService.ratings.findByUsername.expand({articleId: "uniqueID", username: "username"});               
 ```
 
 
@@ -101,7 +101,7 @@ Parses create article rating route; this URI template should be expanded with th
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.ratings.create.expand({articleId: "uniqueID"});              
+baasicArticleRouteService.ratings.create.expand({articleId: "uniqueID"});              
 ```
 
 
@@ -112,7 +112,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-uriTemplateService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleRouteService.ratings.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
 ```
 
 
@@ -123,7 +123,7 @@ Parses find article tags route which can be expanded with additional options. Su
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.tags.find.expand({id: "uniqueID", searchQuery: "searchTerm"});               
+baasicArticleRouteService.tags.find.expand({id: "uniqueID", searchQuery: "searchTerm"});               
 ```
 
 
@@ -134,7 +134,7 @@ Parses get article tags route which can be expanded with additional options. Sup
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.tags.find.expand({id: "uniqueID", tag: "keyword"});               
+baasicArticleRouteService.tags.find.expand({id: "uniqueID", tag: "keyword"});               
 ```
 
 
@@ -145,7 +145,7 @@ Parses create article tag route; this URI template should be expanded with the I
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.tags.create.expand({id: "uniqueID"});              
+baasicArticleRouteService.tags.create.expand({id: "uniqueID"});              
 ```
 
 
@@ -156,7 +156,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-uriTemplateService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleRouteService.tags.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
 ```
 
 
@@ -167,7 +167,7 @@ Parses get article permissions route; this URI template should be expanded with 
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.permissions.get.expand({id: "articleId"});               
+baasicArticleRouteService.permissions.get.expand({id: "articleId"});               
 ```
 
 
@@ -178,7 +178,7 @@ Parses update article permissions route; this URI template should be expanded wi
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.permissions.update.expand({id: "articleId"});               
+baasicArticleRouteService.permissions.update.expand({id: "articleId"});               
 ```
 
 
@@ -189,7 +189,7 @@ Parses deleteByUser article permissions route which can be expanded with additio
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.permissions.deleteByUser.expand({id: "articleId", accessAction: "read", user: "username"});               
+baasicArticleRouteService.permissions.deleteByUser.expand({id: "articleId", accessAction: "read", user: "username"});               
 ```
 
 
@@ -200,7 +200,7 @@ Parses deleteByUser article permissions route which can be expanded with additio
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.permissions.deleteByRole.expand({id: "articleId", accessAction: "read", role: "roleName"});               
+baasicArticleRouteService.permissions.deleteByRole.expand({id: "articleId", accessAction: "read", role: "roleName"});               
 ```
 
 
