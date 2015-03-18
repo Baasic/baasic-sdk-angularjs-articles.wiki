@@ -1,6 +1,6 @@
 # baasicArticleService
 
-
+Baasic Articles Service provides an easy way to consume Baasic Articles REST API.
 
 
 
@@ -526,7 +526,4 @@ baasicArticleService.permissions.removeByRole("read", "role name")
 **Author:** Mono-Software
 
 **License:** MIT 
-
-**Overview:** Article service.
-
 

@@ -1,6 +1,6 @@
 # baasicArticleTagsService
 
-
+Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API. `baasicArticleTagsService` functions are not bound to particular article items but are meant to be used on tag resources directly.
 
 
 
@@ -112,7 +112,4 @@ baasicArticleTagsService.remove(existingResource)
 **Author:** Mono-Software
 
 **License:** MIT 
-
-**Overview:** Article tags service.
-
 

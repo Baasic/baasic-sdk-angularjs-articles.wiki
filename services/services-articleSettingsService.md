@@ -1,6 +1,6 @@
 # baasicArticleSettingsService
 
-
+Baasic Article Settings Service provides an easy way to consume Baasic Article Settings REST API. `baasicArticleSettingsService` functions are not bound to particular article items but are meant to be used on settings resources directly.
 
 
 
@@ -50,7 +50,4 @@ baasicArticleSettingsService.update(existingResource)
 **Author:** Mono-Software
 
 **License:** MIT 
-
-**Overview:** Article settings service.
-
 

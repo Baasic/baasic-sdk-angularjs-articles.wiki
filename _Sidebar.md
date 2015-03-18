@@ -1,7 +1,7 @@
 **Baasic Articles Navigation**
 
+ * [Home](home)
  * [baasicArticle.moduleDefinition](baasicArticle.moduleDefinition)
- * [home.markdown](home.markdown)
 
 * services
 
