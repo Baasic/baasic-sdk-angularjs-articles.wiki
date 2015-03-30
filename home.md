@@ -1,4 +1,8 @@
-## SDK Documentation
+## Articles Module
+
+Baasic AngularJS Articles services and their functions can be found bellow. For further details please check the [API documentation](../../../baasic-rest-api/wiki)
+
+### SDK Documentation
 * [Baasic App. Settings SDK Documentation](../../../baasic-sdk-angularjs-app-settings/wiki)
 * [Baasic Core SDK Documentation](../../../baasic-sdk-angularjs-core/wiki)
 * [Baasic Dynamic Resource SDK Documentation](../../../baasic-sdk-angularjs-dynamic-resource/wiki)
@@ -7,11 +11,7 @@
 * [Baasic Security SDK Documentation](../../../baasic-sdk-angularjs-security/wiki)
 * [Baasic Value Set SDK Documentation](../../../baasic-sdk-angularjs-value-set/wiki)
 
-## Articles Module
-
-Baasic AngularJS Articles services and their functions can be found bellow. For further details please check the [API documentation](../../../baasic-rest-api/wiki)
-
-##### baasicArticleService
+#### baasicArticleService
 
 Baasic Articles Service provides an easy way to consume Baasic Articles REST API.
 
@@ -76,7 +76,7 @@ var uri = params["model"].links('delete').href;
 // the uri would yield "/articles/73a22b5d-e5ef-44f2-9c81-a3fb01063f86"
 ```
 
-##### baasicArticleRatingsService
+#### baasicArticleRatingsService
 
 Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST routes. `baasicArticleRatingsService` functions are not bound to particular article items but are meant to be used on ratings resources directly.
 
@@ -90,7 +90,7 @@ Baasic Article Ratings Service provides an easy way to consume Baasic Article Ra
 
 `baasicArticleRatingsService` is used in the same way as the `baasicArticleService`.
 
-##### baasicArticleTagsService
+#### baasicArticleTagsService
 
 Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST routes. `baasicArticleTagsService` functions are not bound to particular article items but are meant to be used on tag resources directly.
 
@@ -113,7 +113,7 @@ Baasic Article Settings Service provides an easy way to consume Baasic Article S
 
 `baasicArticleSettingsService` is used in the same way as the `baasicArticleService`.
 
-##### Route Services
+#### Route Services
 
 Baasic Articles Route Services (`baasicArticleRouteService`, `baasicArticleRatingsRouteService`, `baasicArticleTagsRouteService`, `baasicArticleSettingsRouteService`) provide Baasic route templates which can then be expanded to Baasic REST URI's through the [URI Template](../../../uritemplate-js) by providing it with an object that contains URI parameters. For example `baasicArticleService` uses `baasicArticleRouteService` to obtain a part of needed routes while the other part is obtained through HAL. Route services by convention use the same function names as their corresponding services.
 
