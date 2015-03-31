@@ -13,7 +13,7 @@ Provides direct access to `baasicArticleRatingsRouteService`.
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.routeService.get.expand(expandObject);
+baasicArticleRatingsService.routeService.get.expand(expandObject);
 ```
 
 

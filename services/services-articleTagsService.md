@@ -13,7 +13,7 @@ Provides direct access to `baasicArticleTagsRouteService`.
 
 **Example**:
 ```js
-baasicArticleTagsRouteService.routeService.get.expand(expandObject);
+baasicArticleTagsService.routeService.get.expand(expandObject);
 ```
 
 

@@ -13,7 +13,7 @@ Provides direct access to `baasicArticleSettingsRouteService`.
 
 **Example**:
 ```js
-baasicArticleSettingsRouteService.routeService.get.expand(expandObject);
+baasicArticleSettingsService.routeService.get.expand(expandObject);
 ```
 
 
