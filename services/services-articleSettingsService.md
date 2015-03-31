@@ -6,6 +6,17 @@ Baasic Article Settings Service provides an easy way to consume Baasic Article S
 
 * * *
 
+### baasicArticleSettingsService.routeService() 
+
+Provides direct access to `baasicArticleSettingsRouteService`.
+
+
+**Example**:
+```js
+baasicArticleSettingsRouteService.routeService.get.expand(expandObject);
+```
+
+
 ### baasicArticleSettingsService.get() 
 
 Returns a promise that is resolved once the get action has been performed. Success response returns the article settings resource.
@@ -25,7 +36,11 @@ baasicArticleSettingsService.get()
 
 ### baasicArticleSettingsService.update() 
 
-Returns a promise that is resolved once the update article settings action has been performed.
+Returns a promise that is resolved once the update article settings action has been performed, this action updates article settings. This function doesn't use `baasicArticleSettingsRouteService` for obtaining route templates, however `update` route can be obtained from article setting (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleSettingObject);
+var uri = params["model"].links('update').href;
+```
 
 
 **Example**:

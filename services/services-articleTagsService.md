@@ -6,9 +6,20 @@ Baasic Article Tags Service provides an easy way to consume Baasic Article Tags 
 
 * * *
 
+### baasicArticleTagsService.routeService() 
+
+Provides direct access to `baasicArticleTagsRouteService`.
+
+
+**Example**:
+```js
+baasicArticleTagsRouteService.routeService.get.expand(expandObject);
+```
+
+
 ### baasicArticleTagsService.find() 
 
-Returns a promise that is resolved once the find action has been performed. Success response returns a list of article tag resources.
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article tag resources matching the given criteria.
 
 
 **Example**:
@@ -16,8 +27,8 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleTagsService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "tag",
-  orderDirection : "desc",
+  orderBy : "<tag>",
+  orderDirection : "<desc>",
   search : "<search-phrase>"
 })
 .success(function (collection) {
@@ -31,7 +42,7 @@ baasicArticleTagsService.find({
 
 ### baasicArticleTagsService.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the article tag resource.
+Returns a promise that is resolved once the get action has been performed. Success response returns the specified article tag resource.
 
 
 **Example**:
@@ -48,7 +59,7 @@ baasicArticleTagsService.get("<article-id>")
 
 ### baasicArticleTagsService.create() 
 
-Returns a promise that is resolved once the create article tag action has been performed.
+Returns a promise that is resolved once the create article tag action has been performed, this action creates a new tag.
 
 
 **Example**:
@@ -69,7 +80,11 @@ baasicArticleTagsService.create({
 
 ### baasicArticleTagsService.update() 
 
-Returns a promise that is resolved once the update article tag action has been performed.
+Returns a promise that is resolved once the update article tag action has been performed, this action updates a tag. This function doesn't use `baasicArticleTagsRouteService` for obtaining route templates, however `update` route can be obtained from article tag (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleTagObject);
+var uri = params["model"].links('update').href;
+```
 
 
 **Example**:
@@ -88,7 +103,11 @@ baasicArticleTagsService.update(existingResource)
 
 ### baasicArticleTagsService.remove() 
 
-Returns a promise that is resolved once the remove article tag action has been performed. If the action is successfully completed the article tag resource is permanently removed from the system.
+Returns a promise that is resolved once the remove article tag action has been performed. If the action is successfully completed the article tag resource is permanently removed from the system. This function doesn't use `baasicArticleTagsRouteService` for obtaining route templates, however `remove` route can be obtained from article tag (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleTagObject);
+var uri = params["model"].links('delete').href;
+```
 
 
 **Example**:

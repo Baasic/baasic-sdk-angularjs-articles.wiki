@@ -6,9 +6,20 @@ Baasic Articles Service provides an easy way to consume Baasic Articles REST API
 
 * * *
 
+### baasicArticleService.routeService() 
+
+Provides direct access to `baasicArticleRouteService`.
+
+
+**Example**:
+```js
+baasicArticleRouteService.routeService.get.expand(expandObject);
+```
+
+
 ### baasicArticleService.statuses() 
 
-Contains a refrerence to valid list of article statuses. Valid article statuses are: published, draft and archive.
+Contains a refrerence to valid list of article statuses. It returns an object containing all article statuses: `{ published: 2, draft: 1, archive: 4 }`
 
 
 **Example**:
@@ -19,7 +30,7 @@ baasicArticleService.statuses.archive;
 
 ### baasicArticleService.updateSlug() 
 
-Parses article object and generates a valid slug.
+Parses article object and updates slug of an article.
 
 
 **Example**:
@@ -30,7 +41,7 @@ baasicArticleService.updateslug(article);
 
 ### baasicArticleService.toSlug() 
 
-Generates and returns a valid slug string.
+Generates and returns a valid slug url string.
 
 
 **Example**:
@@ -41,7 +52,7 @@ baasicArticleService.toSlug("<slug>");
 
 ### baasicArticleService.find() 
 
-Returns a promise that is resolved once the find action has been performed. Success response returns a list of article resources.
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article resources matching the given criteria.
 
 
 **Example**:
@@ -49,8 +60,8 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "publishDate",
-  orderDirection : "desc",
+  orderBy : "<publishDate>",
+  orderDirection : "<desc>",
   search : "<search-phrase>"
 })
 .success(function (collection) {
@@ -64,7 +75,7 @@ baasicArticleService.find({
 
 ### baasicArticleService.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the article resource.
+Returns a promise that is resolved once the get action has been performed. Success response returns a single article resource.
 
 
 **Example**:
@@ -81,7 +92,7 @@ baasicArticleService.get("<article-id>")
 
 ### baasicArticleService.create() 
 
-Returns a promise that is resolved once the create article action has been performed.
+Returns a promise that is resolved once the create article action has been performed, this action creates a new article resource.
 
 
 **Example**:
@@ -105,7 +116,11 @@ baasicArticleService.create({
 
 ### baasicArticleService.update() 
 
-Returns a promise that is resolved once the update article action has been performed.
+Returns a promise that is resolved once the update article action has been performed, this action updates an article resource. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `update` route can be obtained from article (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleObject);
+var uri = params["model"].links('put').href;
+```
 
 
 **Example**:
@@ -124,7 +139,7 @@ baasicArticleService.update(existingResource)
 
 ### baasicArticleService.saveDraft() 
 
-Returns a promise that is resolved once the saveDraft article action has been performed. The action will determine whether the draft should be created or updated.
+Returns a promise that is resolved once the saveDraft article action has been performed. This action saves an article with "draft" status. If an article does not exist it will create a new article resource otherwise it will update an existing article resource.
 
 
 **Example**:
@@ -141,7 +156,11 @@ baasicArticleService.saveDraft(article)
 
 ### baasicArticleService.remove() 
 
-Returns a promise that is resolved once the remove article action has been performed. If the action is successfully completed the article resource is permanently removed from the system.
+Returns a promise that is resolved once the remove article action has been performed. If the action is successfully completed the article resource is permanently removed from the system. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `remove` route can be obtained from article (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleObject);
+var uri = params["model"].links('delete').href;
+```
 
 
 **Example**:
@@ -159,7 +178,11 @@ baasicArticleService.remove(existingResource)
 
 ### baasicArticleService.archive() 
 
-Returns a promise that is resolved once the archive article action has been performed.
+Returns a promise that is resolved once the archive article action has been performed. This action sets the status of an article from "published" to "archive". This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `archive` route can be obtained from article (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleObject);
+var uri = params["model"].links('archive').href;
+```
 
 
 **Example**:
@@ -177,7 +200,11 @@ baasicArticleService.archive(existingResource)
 
 ### baasicArticleService.restore() 
 
-Returns a promise that is resolved once the restore article action has been performed. This action will restore a previously archived article resource.
+Returns a promise that is resolved once the restore article action has been performed. This action sets the status of an article from "archive" to "published". This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `restore` route can be obtained from article (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleObject);
+var uri = params["model"].links('restore').href;
+```
 
 
 **Example**:
@@ -195,7 +222,11 @@ baasicArticleService.restore(existingResource)
 
 ### baasicArticleService.unpublish() 
 
-Returns a promise that is resolved once the unpublish article action has been performed.
+Returns a promise that is resolved once the unpublish article action has been performed. This action sets the status of an article from "published" to "draft". This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `unpublish` route can be obtained from article (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleObject);
+var uri = params["model"].links('unpublish').href;
+```
 
 
 **Example**:
@@ -213,7 +244,7 @@ baasicArticleService.unpublish(existingResource)
 
 ### baasicArticleService.publish() 
 
-Returns a promise that is resolved once the publish article action has been performed.
+Returns a promise that is resolved once the publish article action has been performed. This action sets the status of an article from "draft" to "published".
 
 
 **Example**:
@@ -235,7 +266,7 @@ Returns a promise that is resolved once the purge articles action has been perfo
 
 **Example**:
 ```js
-baasicArticleService.publish("<article-id>")
+baasicArticleService.purge("<article-id>")
 .success(function (data) {
   // perform success action here
 })
@@ -247,7 +278,7 @@ baasicArticleService.publish("<article-id>")
 
 ### baasicArticleService.ratings.find() 
 
-Returns a promise that is resolved once the find action has been performed. Success response returns a list of article rating resources.
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article rating resources for a specified article which match the given criteria.
 
 
 **Example**:
@@ -264,7 +295,7 @@ baasicArticleService.ratings.find("<article-id>")
 
 ### baasicArticleService.ratings.findByUsername() 
 
-Returns a promise that is resolved once the findByUsername action has been performed. Success response returns a list of article rating resources.
+Returns a promise that is resolved once the findByUsername action has been performed. Success response returns a list of article rating resources filtered by username for a specified article.
 
 
 **Example**:
@@ -281,7 +312,7 @@ baasicArticleService.ratings.findByUsername("<article-id>", "<username>")
 
 ### baasicArticleService.ratings.create() 
 
-Returns a promise that is resolved once the create article rating action has been performed.
+Returns a promise that is resolved once the create article rating action has been performed, this action creates a new rating for an article.
 
 
 **Example**:
@@ -302,7 +333,7 @@ baasicArticleService.ratings.create({
 
 ### baasicArticleService.ratings.update() 
 
-Returns a promise that is resolved once the update article rating action has been performed.
+Returns a promise that is resolved once the update article rating action has been performed, this action updates a rating of an article.
 
 
 **Example**:
@@ -321,7 +352,11 @@ baasicArticleService.update(existingResource)
 
 ### baasicArticleService.ratings.remove() 
 
-Returns a promise that is resolved once the remove article rating action has been performed. If the action is successfully completed the article rating resource is permanently removed from the system.
+Returns a promise that is resolved once the remove article rating action has been performed. This action removes a rating from an article if successfully completed. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `remove` route can be obtained from article rating (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleRatingObject);
+var uri = params["model"].links('delete').href;
+```
 
 
 **Example**:
@@ -339,7 +374,11 @@ baasicArticleService.remove(existingResource)
 
 ### baasicArticleService.ratings.removeAll() 
 
-Returns a promise that is resolved once the removeAll article rating action has been performed. If the action is successfully completed the article rating resources are permanently removed from the system for a specified article resource.
+Returns a promise that is resolved once the removeAll article rating action has been performed. If the action is successfully completed the article rating resources are permanently removed from the system for a specified article resource. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `removeAll` route can be obtained from article rating (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleRatingObject);
+var uri = params["model"].links('delete-ratings-by-article').href;
+```
 
 
 **Example**:
@@ -357,7 +396,7 @@ baasicArticleService.remove(existingResource)
 
 ### baasicArticleService.tags.find() 
 
-Returns a promise that is resolved once the find action has been performed. Success response returns a list of article tag resources.
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article tag resources matching the given criteria.
 
 
 **Example**:
@@ -374,7 +413,7 @@ baasicArticleService.tags.find("<article-id>")
 
 ### baasicArticleService.tags.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the article tag resource.
+Returns a promise that is resolved once the get action has been performed. Success response returns the specified article tag resource.
 
 
 **Example**:
@@ -391,7 +430,7 @@ baasicArticleRatingsService.get("<article-id")
 
 ### baasicArticleService.tags.create() 
 
-Returns a promise that is resolved once the create article rating action has been performed.
+Returns a promise that is resolved once the create article rating action has been performed, this action creates a new tag for an article.
 
 
 **Example**:
@@ -415,7 +454,11 @@ baasicArticleService.tags.create({
 
 ### baasicArticleService.tags.remove() 
 
-Returns a promise that is resolved once the remove article tag action has been performed. If the action is successfully completed the article tag resource is permanently removed from the system.
+Returns a promise that is resolved once the remove article tag action has been performed. This action removes a tag from an article if successfully completed. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `remove` route can be obtained from article rating (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleTagObject);
+var uri = params["model"].links('delete').href;
+```
 
 
 **Example**:
@@ -433,7 +476,11 @@ baasicArticleService.tags.remove(existingResource)
 
 ### baasicArticleService.tags.removeAll() 
 
-Returns a promise that is resolved once the removeAll article tag action has been performed. If the action is successfully completed the article tag resources are permanently removed from the system for a specified article resource.
+Returns a promise that is resolved once the removeAll article tag action has been performed. This action removes all tags from an article if successfully completed. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `removeAll` route can be obtained from article rating (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleTagObject);
+var uri = params["model"].links('delete-tags-by-article').href;
+```
 
 
 **Example**:
@@ -468,7 +515,7 @@ baasicArticleService.permissions.get({id: "<article-id>"})
 
 ### baasicArticleService.permissions.update() 
 
-Returns a promise that is resolved once the update permissions action has been performed.
+Returns a promise that is resolved once the update permissions action has been performed, this action updates an article permission.
 
 
 **Example**:

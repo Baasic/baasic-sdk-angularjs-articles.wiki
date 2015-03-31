@@ -6,9 +6,20 @@ Baasic Article Ratings Service provides an easy way to consume Baasic Article Ra
 
 * * *
 
+### baasicArticleRatingsService.routeService() 
+
+Provides direct access to `baasicArticleRatingsRouteService`.
+
+
+**Example**:
+```js
+baasicArticleRatingsRouteService.routeService.get.expand(expandObject);
+```
+
+
 ### baasicArticleRatingsService.find() 
 
-Returns a promise that is resolved once the find action has been performed. Success response returns a list of article rating resources.
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article rating resources matching the given criteria.
 
 
 **Example**:
@@ -16,8 +27,8 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleRatingsService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "article.title",
-  orderDirection : "desc",
+  orderBy : "<article.title>",
+  orderDirection : "<desc>",
   search : "<search-phrase>"
 })
 .success(function (collection) {
@@ -31,7 +42,7 @@ baasicArticleRatingsService.find({
 
 ### baasicArticleRatingsService.findByUser() 
 
-Returns a promise that is resolved once the findByUser action has been performed. Success response returns a list of article rating resources.
+Returns a promise that is resolved once the findByUser action has been performed. Success response returns a list of article rating resources filtered by username.
 
 
 **Example**:
@@ -39,8 +50,8 @@ Returns a promise that is resolved once the findByUser action has been performed
 baasicArticleRatingsService.find("<username>", {
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "article.title",
-  orderDirection : "desc"
+  orderBy : "<article.title>",
+  orderDirection : "<desc>"
 })
 .success(function (collection) {
   // perform success action here
@@ -53,7 +64,7 @@ baasicArticleRatingsService.find("<username>", {
 
 ### baasicArticleRatingsService.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the article rating resource.
+Returns a promise that is resolved once the get action has been performed. Success response returns the specified article rating resource.
 
 
 **Example**:
@@ -70,7 +81,7 @@ baasicArticleRatingsService.get("<article-id>")
 
 ### baasicArticleRatingsService.create() 
 
-Returns a promise that is resolved once the create article rating action has been performed.
+Returns a promise that is resolved once the create article rating action has been performed, this action creates a new article rating.
 
 
 **Example**:
@@ -91,7 +102,11 @@ baasicArticleRatingsService.create({
 
 ### baasicArticleRatingsService.update() 
 
-Returns a promise that is resolved once the update article rating action has been performed.
+Returns a promise that is resolved once the update article rating action has been performed, this action updates an article rating. This function doesn't use `baasicArticleRatingsRouteService` for obtaining route templates, however `update` route can be obtained from article rating (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleRatingObject);
+var uri = params["model"].links('put').href;
+```
 
 
 **Example**:
@@ -110,7 +125,11 @@ baasicArticleRatingsService.update(existingResource)
 
 ### baasicArticleRatingsService.remove() 
 
-Returns a promise that is resolved once the remove article rating action has been performed. If the action is successfully completed the article rating resource is permanently removed from the system.
+Returns a promise that is resolved once the remove article rating action has been performed. If the action is successfully completed the article rating resource is permanently removed from the system. This function doesn't use `baasicArticleRatingsRouteService` for obtaining route templates, however `remove` route can be obtained from article rating (HAL enabled) objects like this:
+```
+var params = baasicApiService.removeParams(articleRatingObject);
+var uri = params["model"].links('delete').href;
+```
 
 
 **Example**:
