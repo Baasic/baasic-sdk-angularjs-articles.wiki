@@ -26,7 +26,7 @@ baasicArticlesService.get(id)
 ```
 
 ```javascript
-var options = { searchQuery: "myQuery", page: 4, rpp: 3 };
+var options = { searchQuery: "<search-phrase>", page: 4, rpp: 3 };
 baasicArticlesService.find(options)
     .success(function(data) {
         // data variable contains a collection of article objects that match the filtering parameters
@@ -73,7 +73,7 @@ For more information please see [articleSettingsService](services-articleSetting
 Baasic Articles Route Services (`baasicArticleRouteService`, `baasicArticleRatingsRouteService`, `baasicArticleTagsRouteService`, `baasicArticleSettingsRouteService`) provide Baasic route templates which can then be expanded to Baasic REST URI's through the [URI Template](../../../uritemplate-js) by providing it with an object that contains URI parameters. For example `baasicArticleService` uses `baasicArticleRouteService` to obtain a part of needed routes while the other part is obtained through HAL. Route services by convention use the same function names as their corresponding services.
 
 ```javascript
-var params = { searchQuery: "myQuery", page: 4, rpp: 3 };
+var params = { searchQuery: "<search-phrase>", page: 4, rpp: 3 };
 var uri = baasicArticleRouteService.find.expand(params);
 // uri will yield "/articles/?searchQuery=<search-phrase>&page=4&rpp=3"
 ```
