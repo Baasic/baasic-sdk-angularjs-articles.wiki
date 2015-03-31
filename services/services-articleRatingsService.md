@@ -18,7 +18,7 @@ baasicArticleRatingsService.find({
   pageSize : 10,
   orderBy : "article.title",
   orderDirection : "desc",
-  search : "searchTerm"
+  search : "<search-phrase>"
 })
 .success(function (collection) {
   // perform success action here
@@ -36,7 +36,7 @@ Returns a promise that is resolved once the findByUser action has been performed
 
 **Example**:
 ```js
-baasicArticleRatingsService.find("userName", {
+baasicArticleRatingsService.find("<username>", {
   pageNumber : 1,
   pageSize : 10,
   orderBy : "article.title",
@@ -58,7 +58,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleRatingsService.get("uniqueID")
+baasicArticleRatingsService.get("<article-id>")
 .success(function (data) {
   // perform success action here
 })
@@ -76,9 +76,9 @@ Returns a promise that is resolved once the create article rating action has bee
 **Example**:
 ```js
 baasicArticleRatingsService.create({
-  articleId : "articleId",
+  articleId : "<article-id>",
   rating : 5,
-  userId : "userId"
+  userId : "<user-id>"
 })
 .success(function (data) {
   // perform success action here

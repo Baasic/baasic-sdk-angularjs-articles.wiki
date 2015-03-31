@@ -26,7 +26,7 @@ Baasic Articles Service provides an easy way to consume Baasic Articles REST API
 * `unpublish` - Sets the status of an article from "published" to "draft"
 * `publish` - Sets the status of an article from "draft" to "published"
 * `purge` - Deletes all articles
-* `statuses` - Returns an object containing all article statuses: `{ none: 0, published: 2, draft: 1, archive: 4 }`
+* `statuses` - Returns an object containing all article statuses: `{ published: 2, draft: 1, archive: 4 }`
 * `updateSlug` - Updates slug of an article
 * `toSlug` - Generates and returns a valid slug string
 * `ratings.*`
@@ -49,10 +49,10 @@ Baasic Articles Service provides an easy way to consume Baasic Articles REST API
  * `removeByRole` - This action deletes all ACL assigned to the specified role and article resource
 * `routeService` - Provides direct access to `baasicArticleRouteService`
 
-Here are a few examples on how to use the `baasicAArticleService`:
+Here are a few examples on how to use the `baasicArticleService`:
 
 ```javascript
-var id = "73a22b5d-e5ef-44f2-9c81-a3fb01063f86";
+var id = "4MKkskdd1213mmkk";
 baasicArticlesService.get(id)
     .success(function(data) {
         // data variable contains a single article object that match the id
@@ -72,8 +72,8 @@ For functions such as `update` and `remove` that don't use `baasicArticleRouteSe
 ```javascript
 var params = baasicApiService.removeParams(articleObject);
 var uri = params["model"].links('delete').href;
-// i.e. if the articleObject had the following id: "73a22b5d-e5ef-44f2-9c81-a3fb01063f86"
-// the uri would yield "/articles/73a22b5d-e5ef-44f2-9c81-a3fb01063f86"
+// i.e. if the articleObject had the following id: "4MKkskdd1213mmkk"
+// the uri would yield "/articles/4MKkskdd1213mmkk"
 ```
 
 #### baasicArticleRatingsService
@@ -141,5 +141,5 @@ URI templates can be expanded manually like this:
 ```javascript
 var params = { searchQuery: "myQuery", page: 4, rpp: 3 };
 var uri = baasicArticleRouteService.find.expand(params);
-// uri will yield "/articles/?searchQuery=myQuery&page=4&rpp=3"
+// uri will yield "/articles/?searchQuery=<search-phrase>&page=4&rpp=3"
 ```

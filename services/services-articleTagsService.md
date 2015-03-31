@@ -18,7 +18,7 @@ baasicArticleTagsService.find({
   pageSize : 10,
   orderBy : "tag",
   orderDirection : "desc",
-  search : "searchTerm"
+  search : "<search-phrase>"
 })
 .success(function (collection) {
   // perform success action here
@@ -36,7 +36,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleTagsService.get("uniqueID")
+baasicArticleTagsService.get("<article-id>")
 .success(function (data) {
   // perform success action here
 })
@@ -54,9 +54,9 @@ Returns a promise that is resolved once the create article tag action has been p
 **Example**:
 ```js
 baasicArticleTagsService.create({
-  slug : "slug",
+  slug : "<slug>",
   sortOrder : 5,
-  tag : "tag"
+  tag : "<tag>"
 })
 .success(function (data) {
   // perform success action here
@@ -75,7 +75,7 @@ Returns a promise that is resolved once the update article tag action has been p
 **Example**:
 ```js
 // Existing resource is a resource previously fetched using get action.
-existingResource.tag = "updated tag";
+existingResource.tag = "<new-tag>";
 baasicArticleTagsService.update(existingResource)
 .success(function (data) {
   // perform success action here

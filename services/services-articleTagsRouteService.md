@@ -13,18 +13,18 @@ Parses find article tags route which can be expanded with additional options. Su
 
 **Example**:
 ```js
-baasicArticleTagsRouteService.find.expand({searchQuery: "searchTerm"});               
+baasicArticleTagsRouteService.find.expand({searchQuery: "<search-phrase>"});               
 ```
 
 
 ### baasicArticleTagsRouteService.get() 
 
-Parses get article tag route which must be expanded with the Id of the previously created resource in the system. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses get article tag route which must be expanded with the Id of the previously created article resource in the system. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
 ```js
-baasicArticleTagsRouteService.find.expand({id: "uniqueID"});               
+baasicArticleTagsRouteService.find.expand({id: "<article-id>"});               
 ```
 
 
@@ -46,7 +46,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-baasicArticleTagsRouteService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleTagsRouteService.parse("route/{?embed,fields,options}").expand({embed: "<embedded-resource>"});
 ```
 
 

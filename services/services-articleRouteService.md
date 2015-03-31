@@ -13,7 +13,7 @@ Parses find article route which can be expanded with additional options. Support
 
 **Example**:
 ```js
-baasicArticleRouteService.find.expand({searchQuery: "searchTerm"});               
+baasicArticleRouteService.find.expand({searchQuery: "<search-phrase>"});               
 ```
 
 
@@ -24,7 +24,7 @@ Parses get article route which must be expanded with the Id of the previously cr
 
 **Example**:
 ```js
-baasicArticleRouteService.get.expand({id: "uniqueID"});               
+baasicArticleRouteService.get.expand({id: "<article-id>"});               
 ```
 
 
@@ -35,7 +35,7 @@ Parses publish article route which must be expanded with the Id of the previousl
 
 **Example**:
 ```js
-baasicArticleRouteService.publish.expand({id: "uniqueID"});               
+baasicArticleRouteService.publish.expand({id: "<article-id>"});               
 ```
 
 
@@ -46,7 +46,7 @@ Parses purge article route, this URI template doesn't expose any additional prop
 
 **Example**:
 ```js
-baasicArticleRouteService.purge.expand({id: "uniqueID"});               
+baasicArticleRouteService.purge.expand({id: "<article-id>"});               
 ```
 
 
@@ -68,7 +68,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-baasicArticleRouteService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleRouteService.parse("route/{?embed,fields,options}").expand({embed: "<embedded-resource>"});
 ```
 
 
@@ -79,7 +79,7 @@ Parses find article rating route which can be expanded with additional options. 
 
 **Example**:
 ```js
-baasicArticleRouteService.ratings.find.expand({articleId`: "uniqueID"});               
+baasicArticleRouteService.ratings.find.expand({articleId`: "<article-id>"});               
 ```
 
 
@@ -90,7 +90,7 @@ Parses findByUser article rating route which can be expanded with additional opt
 
 **Example**:
 ```js
-baasicArticleRouteService.ratings.findByUsername.expand({articleId: "uniqueID", username: "username"});               
+baasicArticleRouteService.ratings.findByUsername.expand({articleId: "<article-id>", username: "<username>"});
 ```
 
 
@@ -101,7 +101,7 @@ Parses create article rating route; this URI template should be expanded with th
 
 **Example**:
 ```js
-baasicArticleRouteService.ratings.create.expand({articleId: "uniqueID"});              
+baasicArticleRouteService.ratings.create.expand({articleId: "<article-id>"});
 ```
 
 
@@ -112,7 +112,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-baasicArticleRouteService.ratings.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleRouteService.ratings.parse("route/{?embed,fields,options}").expand({embed: "<embedded-resource>"});
 ```
 
 
@@ -123,7 +123,7 @@ Parses find article tags route which can be expanded with additional options. Su
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.find.expand({id: "uniqueID", searchQuery: "searchTerm"});               
+baasicArticleRouteService.tags.find.expand({id: "<article-id>", searchQuery: "<search-phrase>"});
 ```
 
 
@@ -134,7 +134,7 @@ Parses get article tags route which can be expanded with additional options. Sup
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.find.expand({id: "uniqueID", tag: "keyword"});               
+baasicArticleRouteService.tags.find.expand({id: "<article-id>", tag: "<tag>"});
 ```
 
 
@@ -145,7 +145,7 @@ Parses create article tag route; this URI template should be expanded with the I
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.create.expand({id: "uniqueID"});              
+baasicArticleRouteService.tags.create.expand({id: "<article-id>"});
 ```
 
 
@@ -156,7 +156,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleRouteService.tags.parse("route/{?embed,fields,options}").expand({embed: "<embedded-resource>"});
 ```
 
 
@@ -167,7 +167,7 @@ Parses get article permissions route; this URI template should be expanded with 
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.get.expand({id: "articleId"});               
+baasicArticleRouteService.permissions.get.expand({id: "<article-id>"});
 ```
 
 
@@ -178,7 +178,7 @@ Parses update article permissions route; this URI template should be expanded wi
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.update.expand({id: "articleId"});               
+baasicArticleRouteService.permissions.update.expand({id: "<article-id>"});
 ```
 
 
@@ -189,7 +189,7 @@ Parses deleteByUser article permissions route which can be expanded with additio
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.deleteByUser.expand({id: "articleId", accessAction: "read", user: "username"});               
+baasicArticleRouteService.permissions.deleteByUser.expand({id: "<article-id>", accessAction: "<access-action>", user: "<username>"});
 ```
 
 
@@ -200,7 +200,7 @@ Parses deleteByUser article permissions route which can be expanded with additio
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.deleteByRole.expand({id: "articleId", accessAction: "read", role: "roleName"});               
+baasicArticleRouteService.permissions.deleteByRole.expand({id: "<article-id>", accessAction: "<access-action>", role: "<role-name>"});
 ```
 
 

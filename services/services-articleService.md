@@ -8,7 +8,7 @@ Baasic Articles Service provides an easy way to consume Baasic Articles REST API
 
 ### baasicArticleService.statuses() 
 
-Contains a refrerence to valid list of article statuses. Valid article statuses are: none, published, draft and archive.
+Contains a refrerence to valid list of article statuses. Valid article statuses are: published, draft and archive.
 
 
 **Example**:
@@ -35,7 +35,7 @@ Generates and returns a valid slug string.
 
 **Example**:
 ```js
-baasicArticleService.toSlug("articleSlug");
+baasicArticleService.toSlug("<slug>");
 ```
 
 
@@ -51,7 +51,7 @@ baasicArticleService.find({
   pageSize : 10,
   orderBy : "publishDate",
   orderDirection : "desc",
-  search : "searchTerm"
+  search : "<search-phrase>"
 })
 .success(function (collection) {
   // perform success action here
@@ -69,7 +69,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleService.get("uniqueID")
+baasicArticleService.get("<article-id>")
 .success(function (data) {
   // perform success action here
 })
@@ -88,11 +88,11 @@ Returns a promise that is resolved once the create article action has been perfo
 ```js
 baasicArticleService.create({
   publishDate : new Date(),
-  title : 'Lorem ipsum',
-  content : 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque nec quam magna. Maecenas non quam eget dui accumsan aliquam.'
+  title : '<title>',
+  content : '<content>'
   slug : '',
   status : baasicArticleService.statuses.draft;
-  $tags : ["lorem", "ipsum"]
+  $tags : ["<tag1>", "<tag2>"]
 })
 .success(function (data) {
   // perform success action here
@@ -111,7 +111,7 @@ Returns a promise that is resolved once the update article action has been perfo
 **Example**:
 ```js
 // Existing resource is a resource previously fetched using get action.
-existingResource.title = 'Lorem ipsum dolor sit amet';
+existingResource.title = '<title>';
 baasicArticleService.update(existingResource)
 .success(function (data) {
   // perform success action here
@@ -218,7 +218,7 @@ Returns a promise that is resolved once the publish article action has been perf
 
 **Example**:
 ```js
-baasicArticleService.publish("uniqueID")
+baasicArticleService.publish("<article-id>")
 .success(function (data) {
   // perform success action here
 })
@@ -235,7 +235,7 @@ Returns a promise that is resolved once the purge articles action has been perfo
 
 **Example**:
 ```js
-baasicArticleService.publish("uniqueID")
+baasicArticleService.publish("<article-id>")
 .success(function (data) {
   // perform success action here
 })
@@ -252,7 +252,7 @@ Returns a promise that is resolved once the find action has been performed. Succ
 
 **Example**:
 ```js
-baasicArticleService.ratings.find("uniqueID")
+baasicArticleService.ratings.find("<article-id>")
 .success(function (collection) {
   // perform success action here
 })
@@ -269,7 +269,7 @@ Returns a promise that is resolved once the findByUsername action has been perfo
 
 **Example**:
 ```js
-baasicArticleService.ratings.findByUsername("uniqueID", "userName")
+baasicArticleService.ratings.findByUsername("<article-id>", "<username>")
 .success(function (collection) {
   // perform success action here
 })
@@ -287,9 +287,9 @@ Returns a promise that is resolved once the create article rating action has bee
 **Example**:
 ```js
 baasicArticleService.ratings.create({
-  articleId : "articleId",
+  articleId : "<article-id>",
   rating : 5,
-  userId : "userId"
+  userId : "<user-id>"
 })
 .success(function (data) {
   // perform success action here
@@ -362,7 +362,7 @@ Returns a promise that is resolved once the find action has been performed. Succ
 
 **Example**:
 ```js
-baasicArticleService.tags.find("uniqueID")
+baasicArticleService.tags.find("<article-id>")
 .success(function (collection) {
   // perform success action here
 })
@@ -379,7 +379,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleRatingsService.get("uniqueID")
+baasicArticleRatingsService.get("<article-id")
 .success(function (data) {
   // perform success action here
 })
@@ -397,11 +397,11 @@ Returns a promise that is resolved once the create article rating action has bee
 **Example**:
 ```js
 baasicArticleService.tags.create({
-  articleId : "uniqueId",
+  articleId : "<article-id>",
   tag : {
-    slug : "slug",
+    slug : "<slug>",
     sortOrder : 1,
-    tag : "tag"
+    tag : "<tag>"
   }
 })
 .success(function (data) {
@@ -456,7 +456,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleService.permissions.get({id: "uniqueId"})
+baasicArticleService.permissions.get({id: "<article-id>"})
 .success(function (data) {
   // perform success action here
 })
@@ -491,7 +491,7 @@ Returns a promise that is resolved once the removeByUser action has been perform
 
 **Example**:
 ```js
-baasicArticleService.permissions.removeByUser("read", "userName")
+baasicArticleService.permissions.removeByUser("<access-action>", "<username>")
 .success(function (data) {
   // perform success action here
 })
@@ -508,7 +508,7 @@ Returns a promise that is resolved once the removeByRole action has been perform
 
 **Example**:
 ```js
-baasicArticleService.permissions.removeByRole("read", "role name")
+baasicArticleService.permissions.removeByRole("<access-action>", "<role-name>")
 .success(function (data) {
   // perform success action here
 })

@@ -13,7 +13,7 @@ Parses find article rating route which can be expanded with additional options. 
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.find.expand({searchQuery: "searchTerm"});               
+baasicArticleRatingsRouteService.find.expand({searchQuery: "<search-phrase>"});               
 ```
 
 
@@ -24,7 +24,7 @@ Parses findByUser article rating route which can be expanded with additional opt
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.find.expand({username: "username"});               
+baasicArticleRatingsRouteService.find.expand({username: "<username>"});               
 ```
 
 
@@ -35,7 +35,7 @@ Parses get article rating route which must be expanded with the Id of the previo
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.get.expand({id: "uniqueID"});               
+baasicArticleRatingsRouteService.get.expand({id: "<article-id>"});               
 ```
 
 
@@ -57,7 +57,7 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.parse("route/{?embed,fields,options}").expand({embed: "embeddedResource"});
+baasicArticleRatingsRouteService.parse("route/{?embed,fields,options}").expand({embed: "<embedded-resource>"});
 ```
 
 
