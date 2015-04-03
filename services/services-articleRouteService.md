@@ -1,6 +1,6 @@
 # baasicArticleRouteService
 
-Baasic Article Route Service provides Baasic route templates which can then be expanded to Baasic REST URI's through the [URI Template](https://github.com/Baasic/uritemplate-js) by providing it with an object that contains URI parameters. For example `baasicArticleRouteService` uses `baasicArticleRouteService` to obtain a part of needed routes while the other part is obtained through HAL. Route services by convention use the same function names as their corresponding services.
+Baasic Article Route Service provides Baasic route templates which can be expanded to Baasic REST URI's through the [URI Template](https://github.com/Baasic/uritemplate-js) by providing it with an object that contains URI parameters. For example `baasicArticleRouteService` uses `baasicArticleRouteService` to obtain a part of needed routes while the other part is obtained through HAL. Route services by convention use the same function names as their corresponding services.
 
 
 
@@ -46,7 +46,7 @@ Parses purge article route, this URI template doesn't expose any additional prop
 
 **Example**:
 ```js
-baasicArticleRouteService.purge.expand({id: "<article-id>"});               
+baasicArticleRouteService.purge.expand({});               
 ```
 
 
@@ -140,12 +140,12 @@ baasicArticleRouteService.tags.find.expand({id: "<article-id>", tag: "<tag>"});
 
 ### baasicArticleRouteService.tags.create() 
 
-Parses create article tag route; this URI template should be expanded with the Id of the article.
+Parses create article tag route; this URI template should be expanded with the tag and Id of the article.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.create.expand({id: "<article-id>"});
+baasicArticleRouteService.tags.create.expand({id: "<article-id>", tag: "<tag>"});
 ```
 
 
