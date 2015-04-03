@@ -27,9 +27,9 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleRatingsService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "<article-title>",
-  orderDirection : "<asc|desc>",
-  search : "<search-phrase>"
+  orderBy : '<article-title>',
+  orderDirection : '<asc|desc>',
+  search : '<search-phrase>'
 })
 .success(function (collection) {
   // perform success action here
@@ -47,11 +47,11 @@ Returns a promise that is resolved once the findByUser action has been performed
 
 **Example**:
 ```js
-baasicArticleRatingsService.find("<username>", {
+baasicArticleRatingsService.find('<username>', {
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "<article-title>",
-  orderDirection : "<asc|desc>"
+  orderBy : '<article-title>',
+  orderDirection : '<asc|desc>'
 })
 .success(function (collection) {
   // perform success action here
@@ -69,7 +69,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleRatingsService.get("<article-id>")
+baasicArticleRatingsService.get('<article-id>')
 .success(function (data) {
   // perform success action here
 })
@@ -87,9 +87,9 @@ Returns a promise that is resolved once the create article rating action has bee
 **Example**:
 ```js
 baasicArticleRatingsService.create({
-  articleId : "<article-id>",
+  articleId : '<article-id>',
   rating : 5,
-  userId : "<user-id>"
+  userId : '<user-id>'
 })
 .success(function (data) {
   // perform success action here
@@ -105,7 +105,7 @@ baasicArticleRatingsService.create({
 Returns a promise that is resolved once the update article rating action has been performed, this action updates an article rating. This function doesn't use `baasicArticleRatingsRouteService` for obtaining route templates, however `update` route can be obtained from article rating (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleRating);
-var uri = params["model"].links('put').href;
+var uri = params['model'].links('put').href;
 ```
 
 
@@ -128,7 +128,7 @@ baasicArticleRatingsService.update(articleRating)
 Returns a promise that is resolved once the remove article rating action has been performed. If the action is successfully completed the article rating resource is permanently removed from the system. This function doesn't use `baasicArticleRatingsRouteService` for obtaining route templates, however `remove` route can be obtained from article rating (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleRating);
-var uri = params["model"].links('delete').href;
+var uri = params['model'].links('delete').href;
 ```
 
 
@@ -147,6 +147,8 @@ baasicArticleRatingsService.remove(articleRating)
 
 
 * * *
+
+
 
 *(c) 2015 Mono*
 

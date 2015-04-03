@@ -27,9 +27,9 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleTagsService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "<tag>",
-  orderDirection : "<asc|desc>",
-  search : "<search-phrase>"
+  orderBy : '<tag>',
+  orderDirection : '<asc|desc>',
+  search : '<search-phrase>'
 })
 .success(function (collection) {
   // perform success action here
@@ -47,7 +47,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleTagsService.get("<article-id>")
+baasicArticleTagsService.get('<article-id>')
 .success(function (data) {
   // perform success action here
 })
@@ -65,9 +65,9 @@ Returns a promise that is resolved once the create article tag action has been p
 **Example**:
 ```js
 baasicArticleTagsService.create({
-  slug : "<slug>",
+  slug : '<slug>',
   sortOrder : 5,
-  tag : "<tag>"
+  tag : '<tag>'
 })
 .success(function (data) {
   // perform success action here
@@ -83,14 +83,14 @@ baasicArticleTagsService.create({
 Returns a promise that is resolved once the update article tag action has been performed, this action updates a tag. This function doesn't use `baasicArticleTagsRouteService` for obtaining route templates, however `update` route can be obtained from article tag (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleTag);
-var uri = params["model"].links('put').href;
+var uri = params['model'].links('put').href;
 ```
 
 
 **Example**:
 ```js
 // Existing resource is a resource previously fetched using get action.
-articleTag.tag = "<new-tag>";
+articleTag.tag = '<new-tag>';
 baasicArticleTagsService.update(articleTag)
 .success(function (data) {
   // perform success action here
@@ -106,7 +106,7 @@ baasicArticleTagsService.update(articleTag)
 Returns a promise that is resolved once the remove article tag action has been performed. If the action is successfully completed the article tag resource is permanently removed from the system. This function doesn't use `baasicArticleTagsRouteService` for obtaining route templates, however `remove` route can be obtained from article tag (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleTag);
-var uri = params["model"].links('delete').href;
+var uri = params['model'].links('delete').href;
 ```
 
 
@@ -125,6 +125,8 @@ baasicArticleTagsService.remove(articleTag)
 
 
 * * *
+
+
 
 *(c) 2015 Mono*
 

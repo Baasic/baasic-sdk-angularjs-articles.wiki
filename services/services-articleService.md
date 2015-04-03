@@ -46,7 +46,7 @@ Generates and returns a valid slug url string.
 
 **Example**:
 ```js
-baasicArticleService.toSlug("<slug>");
+baasicArticleService.toSlug('<slug>');
 ```
 
 
@@ -60,9 +60,9 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : "<publishDate>",
-  orderDirection : "<asc|desc>",
-  search : "<search-phrase>"
+  orderBy : '<publishDate>',
+  orderDirection : '<asc|desc>',
+  search : '<search-phrase>'
 })
 .success(function (collection) {
   // perform success action here
@@ -80,7 +80,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleService.get("<article-id>")
+baasicArticleService.get('<article-id>')
 .success(function (data) {
   // perform success action here
 })
@@ -103,7 +103,7 @@ baasicArticleService.create({
   content : '<content>'
   slug : '',
   status : baasicArticleService.statuses.draft;
-  $tags : ["<tag1>", "<tag2>"]
+  $tags : ['<tag1>', '<tag2>']
 })
 .success(function (data) {
   // perform success action here
@@ -119,7 +119,7 @@ baasicArticleService.create({
 Returns a promise that is resolved once the update article action has been performed, this action updates an article resource. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `update` route can be obtained from article (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(article);
-var uri = params["model"].links('put').href;
+var uri = params['model'].links('put').href;
 ```
 
 
@@ -158,7 +158,7 @@ baasicArticleService.saveDraft(article)
 Returns a promise that is resolved once the remove article action has been performed. If the action is successfully completed the article resource is permanently removed from the system. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `remove` route can be obtained from article (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(article);
-var uri = params["model"].links('delete').href;
+var uri = params['model'].links('delete').href;
 ```
 
 
@@ -179,7 +179,7 @@ baasicArticleService.remove(article)
 Returns a promise that is resolved once the archive article action has been performed. This action sets the status of an article from "published" to "archive". This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `archive` route can be obtained from article (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(article);
-var uri = params["model"].links('archive').href;
+var uri = params['model'].links('archive').href;
 ```
 
 
@@ -200,7 +200,7 @@ baasicArticleService.archive(article)
 Returns a promise that is resolved once the restore article action has been performed. This action sets the status of an article from "archive" to "published". This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `restore` route can be obtained from article (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(article);
-var uri = params["model"].links('restore').href;
+var uri = params['model'].links('restore').href;
 ```
 
 
@@ -221,7 +221,7 @@ baasicArticleService.restore(article)
 Returns a promise that is resolved once the unpublish article action has been performed. This action sets the status of an article from "published" to "draft". This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `unpublish` route can be obtained from article (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(article);
-var uri = params["model"].links('unpublish').href;
+var uri = params['model'].links('unpublish').href;
 ```
 
 
@@ -244,7 +244,7 @@ Returns a promise that is resolved once the publish article action has been perf
 
 **Example**:
 ```js
-baasicArticleService.publish("<article-id>")
+baasicArticleService.publish('<article-id>')
 .success(function (data) {
   // perform success action here
 })
@@ -278,7 +278,7 @@ Returns a promise that is resolved once the find action has been performed. Succ
 
 **Example**:
 ```js
-baasicArticleService.ratings.find("<article-id>")
+baasicArticleService.ratings.find('<article-id>')
 .success(function (collection) {
   // perform success action here
 })
@@ -295,7 +295,7 @@ Returns a promise that is resolved once the findByUsername action has been perfo
 
 **Example**:
 ```js
-baasicArticleService.ratings.findByUsername("<article-id>", "<username>")
+baasicArticleService.ratings.findByUsername('<article-id>', '<username>')
 .success(function (collection) {
   // perform success action here
 })
@@ -313,9 +313,9 @@ Returns a promise that is resolved once the create article rating action has bee
 **Example**:
 ```js
 baasicArticleService.ratings.create({
-  articleId : "<article-id>",
+  articleId : '<article-id>',
   rating : 5,
-  userId : "<user-id>"
+  userId : '<user-id>'
 })
 .success(function (data) {
   // perform success action here
@@ -349,7 +349,7 @@ baasicArticleService.update(article)
 Returns a promise that is resolved once the remove article rating action has been performed. This action removes a rating from an article if successfully completed. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `remove` route can be obtained from article rating (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleRating);
-var uri = params["model"].links('delete').href;
+var uri = params['model'].links('delete').href;
 ```
 
 
@@ -370,7 +370,7 @@ baasicArticleService.remove(articleRating)
 Returns a promise that is resolved once the removeAll article rating action has been performed. If the action is successfully completed the article rating resources are permanently removed from the system for a specified article resource. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `removeAll` route can be obtained from article rating (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleRating);
-var uri = params["model"].links('delete-ratings-by-article').href;
+var uri = params['model'].links('delete-ratings-by-article').href;
 ```
 
 
@@ -393,7 +393,7 @@ Returns a promise that is resolved once the find action has been performed. Succ
 
 **Example**:
 ```js
-baasicArticleService.tags.find("<article-id>")
+baasicArticleService.tags.find('<article-id>')
 .success(function (collection) {
   // perform success action here
 })
@@ -410,7 +410,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleRatingsService.get("<article-id>", "<tag>")
+baasicArticleRatingsService.get('<article-id>', '<tag>')
 .success(function (data) {
   // perform success action here
 })
@@ -428,11 +428,11 @@ Returns a promise that is resolved once the create article tag action has been p
 **Example**:
 ```js
 baasicArticleService.tags.create({
-  articleId : "<article-id>",
+  articleId : '<article-id>',
   tag : {
-    slug : "<slug>",
+    slug : '<slug>',
     sortOrder : 1,
-    tag : "<tag>"
+    tag : '<tag>'
   }
 })
 .success(function (data) {
@@ -449,8 +449,7 @@ baasicArticleService.tags.create({
 Returns a promise that is resolved once the remove article tag action has been performed. This action removes a tag from an article if successfully completed. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `remove` route can be obtained from article rating (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleTag);
-var uri = params["model"].links('delete').href;
-var uri = params["model"].links('delete').href;
+var uri = params['model'].links('delete').href;
 ```
 
 
@@ -471,7 +470,7 @@ baasicArticleService.tags.remove(articleTag)
 Returns a promise that is resolved once the removeAll article tag action has been performed. This action removes all tags from an article if successfully completed. This function doesn't use `baasicArticleRouteService` for obtaining route templates, however `removeAll` route can be obtained from article tag (HAL enabled) objects like this:
 ```
 var params = baasicApiService.removeParams(articleTag);
-var uri = params["model"].links('delete-tags-by-article').href;
+var uri = params['model'].links('delete-tags-by-article').href;
 ```
 
 
@@ -494,7 +493,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleService.permissions.get({id: "<article-id>"})
+baasicArticleService.permissions.get({id: '<article-id>'})
 .success(function (data) {
   // perform success action here
 })
@@ -511,11 +510,11 @@ Returns a promise that is resolved once the update permissions action has been p
 
 **Example**:
 ```js
-var options = {id : "<article-id>"};
+var options = {id : '<article-id>'};
 var permissionObj =  {
- actionId: "<action-id">,
- roleId: "<roleId>",
- userId: "<userId>"
+ actionId: '<action-id'>,
+ roleId: '<roleId>',
+ userId: '<userId>'
 };
 options[baasicConstants.modelPropertyName] = permissionObj;
 baasicArticleService.permissions.update(options)
@@ -535,7 +534,7 @@ Returns a promise that is resolved once the removeByUser action has been perform
 
 **Example**:
 ```js
-baasicArticleService.permissions.removeByUser("<article-id>", "<access-action>", "<username>")
+baasicArticleService.permissions.removeByUser('<article-id>', '<access-action>', '<username>')
 .success(function (data) {
   // perform success action here
 })
@@ -552,7 +551,7 @@ Returns a promise that is resolved once the removeByRole action has been perform
 
 **Example**:
 ```js
-baasicArticleService.permissions.removeByRole("<article-id>", "<access-action>", "<role-name>")
+baasicArticleService.permissions.removeByRole('<article-id>', '<access-action>', '<role-name>')
 .success(function (data) {
   // perform success action here
 })
@@ -564,6 +563,8 @@ baasicArticleService.permissions.removeByRole("<article-id>", "<access-action>",
 
 
 * * *
+
+
 
 *(c) 2015 Mono*
 
