@@ -19,7 +19,7 @@ For more information please see [articleService](services-articleService) docume
 
 ### baasicArticleRatingsService
 
-Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST routes. `baasicArticleRatingsService` functions are not bound to particular article items but are meant to be used on ratings resources directly.
+Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST routes. `baasicArticleRatingsService` functions are not bound to particular article items but are meant to be used on rating resources directly.
 
 For more information please see [articleRatingsService](services-articleRatingsService) documentation.
 
@@ -31,7 +31,7 @@ For more information please see [articleTagsService](services-articleTagsService
 
 ### baasicArticleSettingsService
 
-Baasic Article Settings Service provides an easy way to consume Baasic Article Settings REST routes. `baasicArticleSettingsService` functions are not bound to particular article items but are meant to be used on settings resources directly.
+Baasic Article Settings Service provides an easy way to consume Baasic Article Settings REST routes. `baasicArticleSettingsService` functions are not bound to particular article items but are meant to be used on article settings directly.
 
 For more information please see [articleSettingsService](services-articleSettingsService) documentation.
 

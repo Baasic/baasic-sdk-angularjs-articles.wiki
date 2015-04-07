@@ -1,6 +1,6 @@
 # baasicArticleTagsService
 
-Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API. `baasicArticleTagsService` functions are not bound to particular article items but are meant to be used on tag resources directly.
+Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API. `baasicArticleTagsService` functions are not bound to particular article items but are meant to be used on tag resources directly. In order to obtain a needed routes `baasicArticleTagsService` uses `baasicArticleTagsRouteService`.
 
 
 
@@ -59,7 +59,7 @@ baasicArticleTagsService.get('<article-id>')
 
 ### baasicArticleTagsService.create() 
 
-Returns a promise that is resolved once the create article tag action has been performed, this action creates a new tag.
+Returns a promise that is resolved once the create article tag action has been performed; this action creates a new tag.
 
 
 **Example**:
@@ -80,7 +80,7 @@ baasicArticleTagsService.create({
 
 ### baasicArticleTagsService.update() 
 
-Returns a promise that is resolved once the update article tag action has been performed, this action updates a tag. This function doesn't use `baasicArticleTagsRouteService` for obtaining route templates, however `update` route can be obtained from article tag (HAL enabled) objects like this:
+Returns a promise that is resolved once the update article tag action has been performed; this action updates a tag. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleTagsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.removeParams(articleTag);
 var uri = params['model'].links('put').href;
@@ -89,7 +89,7 @@ var uri = params['model'].links('put').href;
 
 **Example**:
 ```js
-// Existing resource is a resource previously fetched using get action.
+// articleTag is a resource previously fetched using get action.
 articleTag.tag = '<new-tag>';
 baasicArticleTagsService.update(articleTag)
 .success(function (data) {
@@ -103,16 +103,18 @@ baasicArticleTagsService.update(articleTag)
 
 ### baasicArticleTagsService.remove() 
 
-Returns a promise that is resolved once the remove article tag action has been performed. If the action is successfully completed the article tag resource is permanently removed from the system. This function doesn't use `baasicArticleTagsRouteService` for obtaining route templates, however `remove` route can be obtained from article tag (HAL enabled) objects like this:
+Returns a promise that is resolved once the remove article tag action has been performed. If the action is successfully completed, the article tag resource will be permanently removed from the system. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleTagsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.removeParams(articleTag);
 var uri = params['model'].links('delete').href;
 ```
 
+Deprecated: true
+
 
 **Example**:
 ```js
-// Existing resource is a resource previously fetched using get action.				 
+// articleTag is a resource previously fetched using get action.				 
 baasicArticleTagsService.remove(articleTag)
 .success(function (data) {
   // perform success action here
@@ -125,8 +127,6 @@ baasicArticleTagsService.remove(articleTag)
 
 
 * * *
-
-
 
 *(c) 2015 Mono*
 

@@ -1,6 +1,6 @@
 # baasicArticleRatingsService
 
-Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API. `baasicArticleRatingsService` functions are not bound to particular article items but are meant to be used on ratings resources directly.
+Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API. `baasicArticleRatingsService` functions are not bound to particular article items but are meant to be used on rating resources directly. In order to obtain a needed routes `baasicArticleRatingsService` uses `baasicArticleRatingsRouteService`.
 
 
 
@@ -102,7 +102,7 @@ baasicArticleRatingsService.create({
 
 ### baasicArticleRatingsService.update() 
 
-Returns a promise that is resolved once the update article rating action has been performed, this action updates an article rating. This function doesn't use `baasicArticleRatingsRouteService` for obtaining route templates, however `update` route can be obtained from article rating (HAL enabled) objects like this:
+Returns a promise that is resolved once the update article rating action has been performed; this action updates an article rating. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRatingsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.removeParams(articleRating);
 var uri = params['model'].links('put').href;
@@ -111,7 +111,7 @@ var uri = params['model'].links('put').href;
 
 **Example**:
 ```js
-// Existing resource is a resource previously fetched using get action.
+// articleRating is a resource previously fetched using get action.
 articleRating.rating = 4;
 baasicArticleRatingsService.update(articleRating)
 .success(function (data) {
@@ -125,16 +125,18 @@ baasicArticleRatingsService.update(articleRating)
 
 ### baasicArticleRatingsService.remove() 
 
-Returns a promise that is resolved once the remove article rating action has been performed. If the action is successfully completed the article rating resource is permanently removed from the system. This function doesn't use `baasicArticleRatingsRouteService` for obtaining route templates, however `remove` route can be obtained from article rating (HAL enabled) objects like this:
+Returns a promise that is resolved once the remove article rating action has been performed. If the action is successfully completed, the article rating resource will be permanently removed from the system. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRatingsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.removeParams(articleRating);
 var uri = params['model'].links('delete').href;
 ```
 
+Deprecated: true
+
 
 **Example**:
 ```js
-// Existing resource is a resource previously fetched using get action.				 
+// articleRating is a resource previously fetched using get action.				 
 baasicArticleRatingsService.remove(articleRating)
 .success(function (data) {
   // perform success action here
@@ -147,8 +149,6 @@ baasicArticleRatingsService.remove(articleRating)
 
 
 * * *
-
-
 
 *(c) 2015 Mono*
 
