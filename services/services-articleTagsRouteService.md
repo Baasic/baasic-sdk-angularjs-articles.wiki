@@ -19,23 +19,12 @@ baasicArticleTagsRouteService.find.expand({searchQuery: '<search-phrase>'});
 
 ### baasicArticleTagsRouteService.get() 
 
-Parses get article tag route which must be expanded with the Id of the previously created article resource in the system. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses get article tag route which must be expanded with the Id of the previously created article tag resource in the system. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
 ```js
-baasicArticleTagsRouteService.find.expand({id: '<article-id>'});               
-```
-
-
-### baasicArticleTagsRouteService.create() 
-
-Parses create article tag route; this URI template doesn't expose any additional properties.
-
-
-**Example**:
-```js
-baasicArticleTagsRouteService.create.expand({});              
+baasicArticleTagsRouteService.find.expand({id: '<articleTag-id>'});               
 ```
 
 

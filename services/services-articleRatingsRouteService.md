@@ -30,23 +30,12 @@ baasicArticleRatingsRouteService.find.expand({username: '<username>'});
 
 ### baasicArticleRatingsRouteService.get() 
 
-Parses get article rating route which must be expanded with the Id of the previously created resource in the system. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses get article rating route which must be expanded with the Id of the previously created article rating resource in the system. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
 ```js
-baasicArticleRatingsRouteService.get.expand({id: '<article-id>'});               
-```
-
-
-### baasicArticleRatingsRouteService.create() 
-
-Parses create article rating route; this URI template does not expose any additional options.
-
-
-**Example**:
-```js
-baasicArticleRatingsRouteService.create.expand({});              
+baasicArticleRatingsRouteService.get.expand({id: '<articleRating-id>'});               
 ```
 
 

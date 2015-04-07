@@ -1,6 +1,6 @@
 # baasicArticleSettingsService
 
-Baasic Article Settings Service provides an easy way to consume Baasic Article Settings REST API. `baasicArticleSettingsService` functions are not bound to particular article items but are meant to be used on article settings directly. In order to obtain a needed routes `baasicArticleSettingsService` uses `baasicArticleSettingsRouteService`.
+Baasic Article Settings Service provides an easy way to consume Baasic Article Settings REST API. In order to obtain a needed routes `baasicArticleSettingsService` uses `baasicArticleSettingsRouteService`.
 
 
 

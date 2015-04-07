@@ -1,6 +1,6 @@
 # baasicArticleTagsService
 
-Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API. `baasicArticleTagsService` functions are not bound to particular article items but are meant to be used on tag resources directly. In order to obtain a needed routes `baasicArticleTagsService` uses `baasicArticleTagsRouteService`.
+Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API. `baasicArticleTagsService` functions enable performing standard CRUD operations directly on article rating resources which means that inbuilt functionality resolves internally relations between article and article rating; therefore, no additional operations are required. In order to obtain a needed routes `baasicArticleTagsService` uses `baasicArticleTagsRouteService`.
 
 
 
@@ -47,28 +47,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleTagsService.get('<article-id>')
-.success(function (data) {
-  // perform success action here
-})
-.error(function (response, status, headers, config) {
-  // perform error handling here
-});
-```
-
-
-### baasicArticleTagsService.create() 
-
-Returns a promise that is resolved once the create article tag action has been performed; this action creates a new tag.
-
-
-**Example**:
-```js
-baasicArticleTagsService.create({
-  slug : '<slug>',
-  sortOrder : 5,
-  tag : '<tag>'
-})
+baasicArticleTagsService.get('<articleTag-id>')
 .success(function (data) {
   // perform success action here
 })

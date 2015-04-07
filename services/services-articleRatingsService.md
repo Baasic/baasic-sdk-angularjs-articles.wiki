@@ -1,6 +1,6 @@
 # baasicArticleRatingsService
 
-Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API. `baasicArticleRatingsService` functions are not bound to particular article items but are meant to be used on rating resources directly. In order to obtain a needed routes `baasicArticleRatingsService` uses `baasicArticleRatingsRouteService`.
+Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API. `baasicArticleRatingsService` functions enable performing standard CRUD operations directly on article rating resources which means that inbuilt functionality resolves internally relations between article and article rating; therefore, no additional operations are required. In order to obtain a needed routes `baasicArticleRatingsService` uses `baasicArticleRatingsRouteService`.
 
 
 
@@ -69,28 +69,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleRatingsService.get('<article-id>')
-.success(function (data) {
-  // perform success action here
-})
-.error(function (response, status, headers, config) {
-  // perform error handling here
-});
-```
-
-
-### baasicArticleRatingsService.create() 
-
-Returns a promise that is resolved once the create article rating action has been performed, this action creates a new article rating.
-
-
-**Example**:
-```js
-baasicArticleRatingsService.create({
-  articleId : '<article-id>',
-  rating : 5,
-  userId : '<user-id>'
-})
+baasicArticleRatingsService.get('<articleRating-id>')
 .success(function (data) {
   // perform success action here
 })
