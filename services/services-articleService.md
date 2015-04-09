@@ -1,25 +1,14 @@
 # baasicArticleService
 
-Baasic Articles Service provides an easy way to consume Baasic Articles REST API. In order to obtain a needed routes `baasicArticleService` uses `baasicArticleRouteService`.
+Baasic Articles Service provides an easy way to consume Baasic Articles REST API end-points. In order to obtain a needed routes `baasicArticleService` uses `baasicArticleRouteService`.
 
 
 
 * * *
 
-### baasicArticleService.routeService() 
-
-Provides direct access to `baasicArticleRouteService`.
-
-
-**Example**:
-```js
-baasicArticleService.routeService.get.expand(expandObject);
-```
-
-
 ### baasicArticleService.statuses() 
 
-Contains a refrerence to valid list of article statuses. It returns an object containing all article statuses: `{ draft: 1, published: 2, , archive: 4 }`
+Contains a refrerence to valid list of article statuses. It returns an object containing all article statuses: `{ draft: 1, published: 2, archive: 4 }`
 
 
 **Example**:
@@ -60,7 +49,7 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : '<publishDate>',
+  orderBy : '<field>',
   orderDirection : '<asc|desc>',
   search : '<search-phrase>'
 })
@@ -262,7 +251,7 @@ baasicArticleService.publish('<article-id>')
 
 ### baasicArticleService.purge() 
 
-Returns a promise that is resolved once the purge articles action has been performed. This action will delete all article resources from the system.
+Returns a promise that is resolved once the purge articles action has been performed. Please note that all article resources will be deleted from the system once the action is successfully completed and therefore it can only be executed by user assigned to account owner role.
 
 
 **Example**:
@@ -274,6 +263,17 @@ baasicArticleService.purge({})
 .error(function (response, status, headers, config) {
   // perform error handling here
 });		
+```
+
+
+### baasicArticleService.routeService() 
+
+Provides direct access to `baasicArticleRouteService`.
+
+
+**Example**:
+```js
+baasicArticleService.routeService.get.expand(expandObject);
 ```
 
 
@@ -540,7 +540,7 @@ baasicArticleService.permissions.update(options)
 
 ### baasicArticleService.permissions.update() 
 
-Returns a promise that is resolved once the removeByUser action has been performed. This action deletes all ACL assigned to the specified user and article resource.
+Returns a promise that is resolved once the removeByUser action has been performed. This action deletes ACL policy assigned to the specified user and article resource.
 
 
 **Example**:
@@ -557,7 +557,7 @@ baasicArticleService.permissions.removeByUser('<article-id>', '<access-action>',
 
 ### baasicArticleService.permissions.update() 
 
-Returns a promise that is resolved once the removeByRole action has been performed. This action deletes all ACL assigned to the specified role and article resource.
+Returns a promise that is resolved once the removeByRole action has been performed. This action deletes ACL policy assigned to the specified role and article resource.
 
 
 **Example**:
@@ -576,7 +576,7 @@ baasicArticleService.permissions.removeByRole('<article-id>', '<access-action>',
 * * *
 
 **Notes:**
- - Refer to the [REST API documentation](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;baasic-rest-api&#x2F;wiki) for detailed information about available Baasic REST API end-points.
+ - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
  - All end-point objects are transformed by the associated route service.
 
 *(c) 2015 Mono*

@@ -1,21 +1,10 @@
 # baasicArticleRatingsService
 
-Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API. `baasicArticleRatingsService` functions enable performing standard CRUD operations directly on article rating resources which means that inbuilt functionality resolves internally relations between article and article rating; therefore, no additional operations are required. In order to obtain a needed routes `baasicArticleRatingsService` uses `baasicArticleRatingsRouteService`.
+Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API end-points. `baasicArticleRatingsService` functions enable performing standard CRUD operations directly on article rating resources, whereas the `baasicArticleService` functions allow management between article and article rating. In order to obtain a needed routes `baasicArticleRatingsService` uses `baasicArticleRatingsRouteService`.
 
 
 
 * * *
-
-### baasicArticleRatingsService.routeService() 
-
-Provides direct access to `baasicArticleRatingsRouteService`.
-
-
-**Example**:
-```js
-baasicArticleRatingsService.routeService.get.expand(expandObject);
-```
-
 
 ### baasicArticleRatingsService.find() 
 
@@ -27,7 +16,7 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleRatingsService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : '<article-title>',
+  orderBy : '<field>',
   orderDirection : '<asc|desc>',
   search : '<search-phrase>'
 })
@@ -50,7 +39,7 @@ Returns a promise that is resolved once the findByUser action has been performed
 baasicArticleRatingsService.find('<username>', {
   pageNumber : 1,
   pageSize : 10,
-  orderBy : '<article-title>',
+  orderBy : '<field>',
   orderDirection : '<asc|desc>'
 })
 .success(function (collection) {
@@ -124,11 +113,22 @@ baasicArticleRatingsService.remove(articleRating)
 ```
 
 
+### baasicArticleRatingsService.routeService() 
+
+Provides direct access to `baasicArticleRatingsRouteService`.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.routeService.get.expand(expandObject);
+```
+
+
 
 * * *
 
 **Notes:**
- - Refer to the [REST API documentation](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;baasic-rest-api&#x2F;wiki) for detailed information about available Baasic REST API end-points.
+ - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
  - All end-point objects are transformed by the associated route service.
 
 *(c) 2015 Mono*

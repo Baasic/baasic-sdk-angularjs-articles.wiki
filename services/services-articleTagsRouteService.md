@@ -8,7 +8,7 @@ Baasic Article Tags Route Service provides Baasic route templates which can be e
 
 ### baasicArticleTagsRouteService.find() 
 
-Parses find article tags route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing resource properties using the phrase or query search.- `page` - A value used to set the page offset, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses find article tags route which can be expanded with additional options. Supported items are: - `searchQuery` - A string value used to identify article tags using the phrase search; multiple tag keywords must be comma separated.- `page` - A value used to set the page number, i.e. to retrieve certain article tag subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article tag property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
@@ -43,8 +43,8 @@ baasicArticleTagsRouteService.parse('<route>/{?embed,fields,options}').expand({e
 * * *
 
 **Notes:**
- - Refer to the [REST API documentation](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;baasic-rest-api&#x2F;wiki) for detailed information about available Baasic REST API end-points.
- - [URI Template](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;uritemplate-js) syntax enables expanding the Baasic route templates to Baasic REST URIs providing it with an object that contains URI parameters.
+ - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
+ - [URI Template](https://github.com/Baasic/uritemplate-js) syntax enables expanding the Baasic route templates to Baasic REST URIs providing it with an object that contains URI parameters.
  - All end-point objects are transformed by the associated route service.
 
 *(c) 2015 Mono*

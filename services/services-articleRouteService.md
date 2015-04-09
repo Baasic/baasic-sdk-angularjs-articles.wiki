@@ -8,7 +8,7 @@ Baasic Article Route Service provides Baasic route templates which can be expand
 
 ### baasicArticleRouteService.find() 
 
-Parses find article route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing resource properties using the phrase or query search.- `page` - A value used to set the page offset, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `startDate` - A value used to specify the article creation date starting from which article resource collection should be returned.- `endDate` - A value used to specify the article creation date until (and including) which article resource collection should be returned.- `statuses` - Comma separated list of article statuses that specify where search should be done (Allowed statuses: Published, Draft and Archived).-  `tags` - A value used to restrict the search to article resources with these tags. Multiple tags should be comma separated.
+Parses find article route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing article properties using the phrase or BQL (Baasic Query Language) search.- `page` - A value used to set the page number, i.e. to retrieve certain article subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `startDate` - A value used to specify the article creation, publish or archive date date starting from which article resource collection should be returned.- `endDate` - A value used to specify the article creation, publish or archive date until (and including) which article resource collection should be returned.- `statuses` - Comma separated list of article statuses that specify where search should be done (Allowed statuses: Published, Draft and Archived).-  `tags` - A value used to restrict the search to article resources with these tags. Multiple tags should be comma separated.
 
 
 **Example**:
@@ -74,7 +74,7 @@ baasicArticleRouteService.parse('<route>/{?embed,fields,options}').expand({embed
 
 ### baasicArticleRouteService.ratings.find() 
 
-Parses find article rating route which can be expanded with additional options. Supported items are: - `articleId` - Id of the article.- `page` - A value used to set the page offset, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses find article rating route which can be expanded with additional options. Supported items are: - `articleId` - Id of the article.- `page` - A value used to set the page number, i.e. to retrieve certain article rating subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article rating property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
@@ -90,7 +90,10 @@ Parses findByUser article rating route which can be expanded with additional opt
 
 **Example**:
 ```js
-baasicArticleRouteService.ratings.findByUsername.expand({articleId: '<article-id>', username: '<username>'});
+baasicArticleRouteService.ratings.findByUsername.expand({
+    articleId: '<article-id>', 
+    username: '<username>'
+});
 ```
 
 
@@ -118,12 +121,15 @@ baasicArticleRouteService.ratings.parse('<route>/{?embed,fields,options}').expan
 
 ### baasicArticleRouteService.tags.find() 
 
-Parses find article tags route which can be expanded with additional options. Supported items are: - `id` - Id of the article.- `searchQuery` - A string referencing resource properties using the phrase or query search.- `page` - A value used to set the page offset, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses find article tags route which can be expanded with additional options. Supported items are: - `id` - Id of the article.- `searchQuery` - A string value used to identify article tag resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article tag subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article tag property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.find.expand({id: '<article-id>', searchQuery: '<search-phrase>'});
+baasicArticleRouteService.tags.find.expand({
+    id: '<article-id>', 
+    searchQuery: '<search-phrase>'
+});
 ```
 
 
@@ -145,7 +151,10 @@ Parses create article tag route; this URI template should be expanded with the t
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.create.expand({id: '<article-id>', tag: '<tag>'});
+baasicArticleRouteService.tags.create.expand({
+    id: '<article-id>', 
+    tag: '<tag>'
+});
 ```
 
 
@@ -189,7 +198,11 @@ Parses deleteByUser article permissions route which can be expanded with additio
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.deleteByUser.expand({id: '<article-id>', accessAction: '<access-action>', user: '<username>'});
+baasicArticleRouteService.permissions.deleteByUser.expand({
+    id: '<article-id>', 
+    accessAction: '<access-action>', 
+    user: '<username>'
+});
 ```
 
 
@@ -200,7 +213,11 @@ Parses deleteByUser article permissions route which can be expanded with additio
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.deleteByRole.expand({id: '<article-id>', accessAction: '<access-action>', role: '<role-name>'});
+baasicArticleRouteService.permissions.deleteByRole.expand({
+    id: '<article-id>', 
+    accessAction: '<access-action>', 
+    role: '<role-name>'
+});
 ```
 
 
@@ -208,8 +225,8 @@ baasicArticleRouteService.permissions.deleteByRole.expand({id: '<article-id>', a
 * * *
 
 **Notes:**
- - Refer to the [REST API documentation](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;baasic-rest-api&#x2F;wiki) for detailed information about available Baasic REST API end-points.
- - [URI Template](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;uritemplate-js) syntax enables expanding the Baasic route templates to Baasic REST URIs providing it with an object that contains URI parameters.
+ - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
+ - [URI Template](https://github.com/Baasic/uritemplate-js) syntax enables expanding the Baasic route templates to Baasic REST URIs providing it with an object that contains URI parameters.
  - All end-point objects are transformed by the associated route service.
 
 *(c) 2015 Mono*

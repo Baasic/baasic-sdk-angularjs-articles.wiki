@@ -8,7 +8,7 @@ Baasic Article Ratings Route Service  provides Baasic route templates which can 
 
 ### baasicArticleRatingsRouteService.find() 
 
-Parses find article rating route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing resource properties using the phrase or query search.- `page` - A value used to set the page offset, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses find article rating route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing article rating properties using the phrase or BQL (Baasic Query Language) search.- `page` - A value used to set the page number, i.e. to retrieve certain article rating subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article rating property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
@@ -19,7 +19,7 @@ baasicArticleRatingsRouteService.find.expand({searchQuery: '<search-phrase>'});
 
 ### baasicArticleRatingsRouteService.findByUser() 
 
-Parses findByUser article rating route which can be expanded with additional options. Supported items are: - `username` - A value that uniquely identifies a user which has created an article rating.- `page` - A value used to set the page offset, i.e. to retrieve certain resource subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the role property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses findByUser article rating route which can be expanded with additional options. Supported items are: - `username` - A value that uniquely identifies a user which has created an article rating.- `page` - A value used to set the page number, i.e. to retrieve certain article rating subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article rating property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
@@ -54,8 +54,8 @@ baasicArticleRatingsRouteService.parse('<route>/{?embed,fields,options}').expand
 * * *
 
 **Notes:**
- - Refer to the [REST API documentation](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;baasic-rest-api&#x2F;wiki) for detailed information about available Baasic REST API end-points.
- - [URI Template](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;uritemplate-js) syntax enables expanding the Baasic route templates to Baasic REST URIs providing it with an object that contains URI parameters.
+ - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
+ - [URI Template](https://github.com/Baasic/uritemplate-js) syntax enables expanding the Baasic route templates to Baasic REST URIs providing it with an object that contains URI parameters.
  - All end-point objects are transformed by the associated route service.
 
 *(c) 2015 Mono*

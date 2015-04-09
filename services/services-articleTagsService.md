@@ -1,21 +1,10 @@
 # baasicArticleTagsService
 
-Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API. `baasicArticleTagsService` functions enable performing standard CRUD operations directly on article rating resources which means that inbuilt functionality resolves internally relations between article and article rating; therefore, no additional operations are required. In order to obtain a needed routes `baasicArticleTagsService` uses `baasicArticleTagsRouteService`.
+Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API end-points. `baasicArticleTagsService` functions enable performing standard CRUD operations directly on article tag resources, whereas the `baasicArticleService` functions allow management between article and article tag. In order to obtain a needed routes `baasicArticleTagsService` uses `baasicArticleTagsRouteService`.
 
 
 
 * * *
-
-### baasicArticleTagsService.routeService() 
-
-Provides direct access to `baasicArticleTagsRouteService`.
-
-
-**Example**:
-```js
-baasicArticleTagsService.routeService.get.expand(expandObject);
-```
-
 
 ### baasicArticleTagsService.find() 
 
@@ -27,7 +16,7 @@ Returns a promise that is resolved once the find action has been performed. Succ
 baasicArticleTagsService.find({
   pageNumber : 1,
   pageSize : 10,
-  orderBy : '<tag>',
+  orderBy : '<field>',
   orderDirection : '<asc|desc>',
   search : '<search-phrase>'
 })
@@ -102,11 +91,22 @@ baasicArticleTagsService.remove(articleTag)
 ```
 
 
+### baasicArticleTagsService.routeService() 
+
+Provides direct access to `baasicArticleTagsRouteService`.
+
+
+**Example**:
+```js
+baasicArticleTagsService.routeService.get.expand(expandObject);
+```
+
+
 
 * * *
 
 **Notes:**
- - Refer to the [REST API documentation](https:&#x2F;&#x2F;github.com&#x2F;Baasic&#x2F;baasic-rest-api&#x2F;wiki) for detailed information about available Baasic REST API end-points.
+ - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
  - All end-point objects are transformed by the associated route service.
 
 *(c) 2015 Mono*
