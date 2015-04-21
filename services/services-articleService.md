@@ -499,7 +499,7 @@ baasicArticleService.tags.removeAll(article)
 
 ### baasicArticleService.acl.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns a list of article acls.
+Returns a promise that is resolved once the get action has been performed. Success response returns a list of ACL policies established for the specified article resource.
 
 
 **Example**:
@@ -516,7 +516,7 @@ baasicArticleService.acl.get({id: '<article-id>'})
 
 ### baasicArticleService.acl.update() 
 
-Returns a promise that is resolved once the update acl action has been performed, this action updates an article acl.
+Returns a promise that is resolved once the update acl action has been performed, this action creates new ACL policy for the specified article resource.
 
 
 **Example**:
@@ -538,7 +538,7 @@ baasicArticleService.acl.update(options)
 ```
 
 
-### baasicArticleService.acl.update() 
+### baasicArticleService.acl.deleteByUser() 
 
 Returns a promise that is resolved once the removeByUser action has been performed. This action deletes ACL policy assigned to the specified user and article resource.
 
@@ -555,7 +555,7 @@ baasicArticleService.acl.removeByUser('<article-id>', '<access-action>', '<usern
 ```
 
 
-### baasicArticleService.acl.update() 
+### baasicArticleService.acl.deleteByRole() 
 
 Returns a promise that is resolved once the removeByRole action has been performed. This action deletes ACL policy assigned to the specified role and article resource.
 
