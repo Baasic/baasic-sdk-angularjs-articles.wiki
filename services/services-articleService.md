@@ -497,14 +497,14 @@ baasicArticleService.tags.removeAll(article)
 ```
 
 
-### baasicArticleService.permissions.get() 
+### baasicArticleService.acl.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns a list of article permissions.
+Returns a promise that is resolved once the get action has been performed. Success response returns a list of article acls.
 
 
 **Example**:
 ```js
-baasicArticleService.permissions.get({id: '<article-id>'})
+baasicArticleService.acl.get({id: '<article-id>'})
 .success(function (data) {
   // perform success action here
 })
@@ -514,21 +514,21 @@ baasicArticleService.permissions.get({id: '<article-id>'})
 ```
 
 
-### baasicArticleService.permissions.update() 
+### baasicArticleService.acl.update() 
 
-Returns a promise that is resolved once the update permissions action has been performed, this action updates an article permission.
+Returns a promise that is resolved once the update acl action has been performed, this action updates an article acl.
 
 
 **Example**:
 ```js
 var options = {id : '<article-id>'};
-var permissionObj =  {
+var aclObj =  {
  actionId: '<action-id'>,
  roleId: '<roleId>',
  userId: '<userId>'
 };
-options[baasicConstants.modelPropertyName] = permissionObj;
-baasicArticleService.permissions.update(options)
+options[baasicConstants.modelPropertyName] = aclObj;
+baasicArticleService.acl.update(options)
 .success(function (data) {
   // perform success action here
 })
@@ -538,14 +538,14 @@ baasicArticleService.permissions.update(options)
 ```
 
 
-### baasicArticleService.permissions.update() 
+### baasicArticleService.acl.update() 
 
 Returns a promise that is resolved once the removeByUser action has been performed. This action deletes ACL policy assigned to the specified user and article resource.
 
 
 **Example**:
 ```js
-baasicArticleService.permissions.removeByUser('<article-id>', '<access-action>', '<username>')
+baasicArticleService.acl.removeByUser('<article-id>', '<access-action>', '<username>')
 .success(function (data) {
   // perform success action here
 })
@@ -555,14 +555,14 @@ baasicArticleService.permissions.removeByUser('<article-id>', '<access-action>',
 ```
 
 
-### baasicArticleService.permissions.update() 
+### baasicArticleService.acl.update() 
 
 Returns a promise that is resolved once the removeByRole action has been performed. This action deletes ACL policy assigned to the specified role and article resource.
 
 
 **Example**:
 ```js
-baasicArticleService.permissions.removeByRole('<article-id>', '<access-action>', '<role-name>')
+baasicArticleService.acl.removeByRole('<article-id>', '<access-action>', '<role-name>')
 .success(function (data) {
   // perform success action here
 })

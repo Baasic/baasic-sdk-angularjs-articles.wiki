@@ -194,40 +194,40 @@ baasicArticleRouteService.tags.parse(
 ```
 
 
-### baasicArticleRouteService.permissions.get() 
+### baasicArticleRouteService.acl.get() 
 
-Parses get article permissions route; this URI template should be expanded with the Id of the article.
+Parses get article acl route; this URI template should be expanded with the Id of the article.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.get.expand(
+baasicArticleRouteService.acl.get.expand(
 	{id: '<article-id>'}
 );
 ```
 
 
-### baasicArticleRouteService.permissions.update() 
+### baasicArticleRouteService.acl.update() 
 
-Parses update article permissions route; this URI template should be expanded with the Id of the article.
+Parses update article acl route; this URI template should be expanded with the Id of the article.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.update.expand(
+baasicArticleRouteService.acl.update.expand(
 	{id: '<article-id>'}
 );
 ```
 
 
-### baasicArticleRouteService.permissions.deleteByUser() 
+### baasicArticleRouteService.acl.deleteByUser() 
 
-Parses deleteByUser article permissions route which can be expanded with additional options. Supported items are:- `id` - Id of the article.- `accessAction` - Action abbreviation which identifies ACL policy assigned to the specified user and article resource.- `user` - A value which uniquely identifies user for which ACL policy needs to be removed.
+Parses deleteByUser article acl route which can be expanded with additional options. Supported items are:- `id` - Id of the article.- `accessAction` - Action abbreviation which identifies ACL policy assigned to the specified user and article resource.- `user` - A value which uniquely identifies user for which ACL policy needs to be removed.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.deleteByUser.expand({
+baasicArticleRouteService.acl.deleteByUser.expand({
     id: '<article-id>', 
     accessAction: '<access-action>', 
     user: '<username>'
@@ -235,14 +235,14 @@ baasicArticleRouteService.permissions.deleteByUser.expand({
 ```
 
 
-### baasicArticleRouteService.permissions.deleteByRole() 
+### baasicArticleRouteService.acl.deleteByRole() 
 
-Parses deleteByUser article permissions route which can be expanded with additional options. Supported items are:- `id` - Id of the article.- `accessAction` - Action abbreviation which identifies ACL policy assigned to the specified role and article resource.- `role` - A value which uniquely identifies role for which ACL policy needs to be removed.
+Parses deleteByUser article acl route which can be expanded with additional options. Supported items are:- `id` - Id of the article.- `accessAction` - Action abbreviation which identifies ACL policy assigned to the specified role and article resource.- `role` - A value which uniquely identifies role for which ACL policy needs to be removed.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.permissions.deleteByRole.expand({
+baasicArticleRouteService.acl.deleteByRole.expand({
     id: '<article-id>', 
     accessAction: '<access-action>', 
     role: '<role-name>'

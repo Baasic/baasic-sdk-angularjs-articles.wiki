@@ -13,7 +13,7 @@ Parses get article settings route; this URI template doesn't expose any addition
 
 **Example**:
 ```js
-baasicArticleSettingsRouteService.permissions.get.expand(
+baasicArticleSettingsRouteService.acl.get.expand(
 	{id: '<article-id>'}
 );               
 ```
