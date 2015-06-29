@@ -1,7 +1,6 @@
 **Baasic Articles Navigation**
 
  * [Home](home)
- * [_Footer](_Footer)
  * [baasicArticle.moduleDefinition](baasicArticle.moduleDefinition)
 
 * services
