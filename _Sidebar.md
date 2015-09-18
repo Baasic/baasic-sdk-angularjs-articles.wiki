@@ -5,6 +5,10 @@
 
 * services
 
+ * [articleCommentRepliesRouteService](services-articleCommentRepliesRouteService)
+ * [articleCommentRepliesService](services-articleCommentRepliesService)
+ * [articleCommentsRouteService](services-articleCommentsRouteService)
+ * [articleCommentsService](services-articleCommentsService)
  * [articleRatingsRouteService](services-articleRatingsRouteService)
  * [articleRatingsService](services-articleRatingsService)
  * [articleRouteService](services-articleRouteService)

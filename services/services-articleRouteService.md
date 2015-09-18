@@ -158,7 +158,7 @@ Parses get article tags route which can be expanded with additional options. Sup
 
 **Example**:
 ```js
-baasicArticleRouteService.tags.find.expand({
+baasicArticleRouteService.tags.get.expand({
 	id: '<article-id>', 
 	tag: '<tag>'
 });
@@ -191,6 +191,119 @@ baasicArticleRouteService.tags.parse(
 ).expand(
 	{embed: '<embedded-resource>'}
 );
+```
+
+
+### baasicArticleRouteService.comments.find() 
+
+Parses find article comments route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `searchQuery` - A string value used to identify article comment resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment statuses that specify where search should be done (Allowed statuses: Approved, Spam, Reported, Flagged and UnApproved).
+
+
+**Example**:
+```js
+baasicArticleRouteService.comment.find.expand({
+  articleId: '<article-id>',
+  searchQuery: '<search-phrase>'
+});
+```
+
+
+### baasicArticleRouteService.comments.get() 
+
+Parses get article comments route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `id` - Id which uniquely identifies article comment resource that needs to be retrieved.- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicArticleRouteService.comments.get.expand({
+  articleId: '<article-id>',
+  id: '<comment-id>'
+});
+```
+
+
+### baasicArticleRouteService.comments.create() 
+
+Parses create article comments route; this URI template should be expanded with the Id of the article.
+
+
+**Example**:
+```js
+baasicArticleRouteService.comments.create.expand({
+    id: '<article-id>'
+});
+```
+
+
+### baasicArticleRouteService.comments.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [GitHub](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+baasicArticleRouteService.comments.parse(
+  '<route>/{?embed,fields,options}').expand({
+  embed: '<embedded-resource>'
+});
+```
+
+
+### baasicArticleRouteService.comments.replies.find() 
+
+Parses find article comment replies route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `commentId` - Id of the parent comment.- `searchQuery` - A string value used to identify article comment reply resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment reply subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment reply property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment statuses that specify where search should be done (Allowed statuses: Approved, Spam, Reported, Flagged and UnApproved).
+
+
+**Example**:
+```js
+baasicArticleRouteService.comment.replies.find.expand({
+  articleId: '<article-id>',
+  commentId: '<comment-id>',
+  searchQuery: '<search-phrase>'
+});
+```
+
+
+### baasicArticleRouteService.comments.replies.get() 
+
+Parses get article comment reply route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `commentId` - Id of the parent comment.- `id` - Id which uniquely identifies article comment reply resource that needs to be retrieved.- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicArticleRouteService.comments.replies.get.expand({
+  articleId: '<article-id>',
+  commentId: '<comment-id>',
+  id: '<comment-reply-id>'
+});
+```
+
+
+### baasicArticleRouteService.comments.replies.create() 
+
+Parses create article comment reply route; this URI template should be expanded with the:- `articleId` - Id of the article.- `commentId` - Id of the parent comment.
+
+
+**Example**:
+```js
+baasicArticleRouteService.comments.replies.create.expand({
+  articleId: '<article-id>',
+  commentId: '<comment-id>'  
+});
+```
+
+
+### baasicArticleRouteService.comments.replies.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [GitHub](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+baasicArticleRouteService.comments.replies.parse(
+  '<route>/{?embed,fields,options}').expand({
+  embed : '<embedded-resource>'
+});
 ```
 
 

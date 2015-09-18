@@ -107,7 +107,7 @@ baasicArticleService.create({
 
 Returns a promise that is resolved once the update article action has been performed; this action updates an article resource. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
-var params = baasicApiService.removeParams(article);
+var params = baasicApiService.updateParams(article);
 var uri = params['model'].links('put').href;
 ```
 
@@ -170,7 +170,7 @@ baasicArticleService.remove(article)
 
 Returns a promise that is resolved once the archive article action has been performed. This action sets the status of an article from "published" to "archive". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
-var params = baasicApiService.removeParams(article);
+var params = baasicApiService.updateParams(article);
 var uri = params['model'].links('archive').href;
 ```
 
@@ -192,7 +192,7 @@ baasicArticleService.archive(article)
 
 Returns a promise that is resolved once the restore article action has been performed. This action sets the status of an article from "archive" to "published". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
-var params = baasicApiService.removeParams(article);
+var params = baasicApiService.updateParams(article);
 var uri = params['model'].links('restore').href;
 ```
 
@@ -214,7 +214,7 @@ baasicArticleService.restore(article)
 
 Returns a promise that is resolved once the unpublish article action has been performed. This action sets the status of an article from "published" to "draft". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
-var params = baasicApiService.removeParams(article);
+var params = baasicApiService.updateParams(article);
 var uri = params['model'].links('unpublish').href;
 ```
 
@@ -419,7 +419,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicArticleRatingsService.get('<article-id>', '<tag>')
+baasicArticleService.tags.get('<article-id>', '<tag>')
 .success(function (data) {
   // perform success action here
 })
@@ -488,6 +488,458 @@ var uri = params['model'].links('delete-tags-by-article').href;
 ```js
 // article is a resource previously fetched using get action.					
 baasicArticleService.tags.removeAll(article)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.statuses() 
+
+Contains a refrerence to valid list of article comment statuses. It returns an object containing all article comment statuses.
+
+
+**Example**:
+```js
+baasicArticleService.comments.statuses.approved;
+```
+
+
+### baasicArticleService.comments.approve() 
+
+Returns a promise that is resolved once the approve article comment action has been performed. This action sets the status of an article comment to "approved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-approve').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.approve(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.create() 
+
+Returns a promise that is resolved once the create article comment action has been performed; this action creates a new comment for an article.
+
+
+**Example**:
+```js
+baasicArticleService.comments.create({
+  articleId : '<article-id>',
+  comment : <comment>,
+  userId : '<user-id>'
+})
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleService.comments.find() 
+
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article comment resources matching the given criteria.
+
+
+**Example**:
+```js
+baasicArticleService.comments.find('<article-id>', {
+pageNumber : 1,
+pageSize : 10,
+orderBy : '<field>',
+orderDirection : '<asc|desc>',
+search : '<search-phrase>'
+})
+.success(function (collection) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});    
+```
+
+
+### baasicArticleService.comments.flag() 
+
+Returns a promise that is resolved once the flag article comment action has been performed. This action sets the status of an article comment to "flagged". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-flag').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.flag(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the specified article comment resource.
+
+
+**Example**:
+```js
+baasicArticleService.comments.get('<article-id>', '<comment-id>')
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleService.comments.remove() 
+
+Returns a promise that is resolved once the remove article comment action has been performed. If the action is successfully completed, the article comment resource will be permanently removed from the system. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(articleComment);
+var uri = params['model'].links('delete').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.remove(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.removeAll() 
+
+Returns a promise that is resolved once the removeAll article comment action has been performed. This action will remove all comments and comment replies from an article if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(articleComment);
+var uri = params['model'].links('delete-comments-by-article').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.					
+baasicArticleService.comments.removeAll(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.reported() 
+
+Returns a promise that is resolved once the report article comment action has been performed. This action sets the status of an article comment to "reported". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-report').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.report(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.spam() 
+
+Returns a promise that is resolved once the mark as spam article comment action has been performed. This action sets the status of an article comment to "spam". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-spam').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.spam(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.update() 
+
+Returns a promise that is resolved once the update article comment action has been performed; this action updates an article comment resource. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('put').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.update(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.statuses() 
+
+Contains a refrerence to valid list of article comment statuses. It returns an object containing all article comment statuses.
+
+
+**Example**:
+```js
+baasicArticleService.comments.replies.statuses.approved;
+```
+
+
+### baasicArticleService.comments.replies.approve() 
+
+Returns a promise that is resolved once the approve article comment reply action has been performed. This action sets the status of an article comment reply to "approved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-approve').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.approve(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.create() 
+
+Returns a promise that is resolved once the create article comment reply action has been performed; this action creates a new comment reply for an article.
+
+
+**Example**:
+```js
+baasicArticleService.comments.replies.create('<article-id>', {
+  commentId : '<comment-id>',
+  comment : <comment>,
+  userId : '<user-id>'
+})
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleService.comments.replies.find() 
+
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article comment reply resources matching the given criteria.
+
+
+**Example**:
+```js
+baasicArticleService.comments.replies.find('<article-id>, <comment-id>', {
+  pageNumber : 1,
+  pageSize : 10,
+  orderBy : '<field>',
+  orderDirection : '<asc|desc>',
+  search : '<search-phrase>'
+})
+.success(function (collection) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});    
+```
+
+
+### baasicArticleService.comments.replies.flag() 
+
+Returns a promise that is resolved once the flag article comment reply action has been performed. This action sets the status of an article comment reply to "flagged". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-flag').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.flag(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the specified article comment reply resource.
+
+
+**Example**:
+```js
+baasicArticleService.comments.replies.get('<article-id>', '<comment-id>', '<comment-reply-id>')
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicArticleService.comments.replies.remove() 
+
+Returns a promise that is resolved once the remove article comment reply action has been performed. If the action is successfully completed, the article comment reply resource will be permanently removed from the system. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(articleCommentReply);
+var uri = params['model'].links('delete').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.remove(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.removeAll() 
+
+Returns a promise that is resolved once the removeAll article comment reply action has been performed. This action will remove all comment replies from an article comment if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(articleCommentReply);
+var uri = params['model'].links('delete-comments-by-article').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.					
+baasicArticleService.comments.replies.removeAll(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.report() 
+
+Returns a promise that is resolved once the report article comment reply action has been performed. This action sets the status of an article comment reply to "reported". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-report').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.report(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.spam() 
+
+Returns a promise that is resolved once the mark as spam article comment reply action has been performed. This action sets the status of an article comment reply to "spam". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-spam').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.spam(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.update() 
+
+Returns a promise that is resolved once the update article comment reply action has been performed; this action updates an article comment reply resource. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('put').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.update(articleCommentReply)
 .success(function (data) {
   // perform success action here
 })
