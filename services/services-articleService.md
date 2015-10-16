@@ -178,7 +178,7 @@ var uri = params['model'].links('archive').href;
 **Example**:
 ```js
 // article is a resource previously fetched using get action.				 
-baasicArticleService.archive(article)
+baasicArticleService.archive(article, articleOptions)
 .success(function (data) {
   // perform success action here
 })
@@ -239,7 +239,7 @@ Returns a promise that is resolved once the publish article action has been perf
 
 **Example**:
 ```js
-baasicArticleService.publish('<article-id>')
+baasicArticleService.publish(article, articleOptions)
 .success(function (data) {
   // perform success action here
 })
@@ -274,6 +274,176 @@ Provides direct access to `baasicArticleRouteService`.
 **Example**:
 ```js
 baasicArticleService.routeService.get.expand(expandObject);
+```
+
+
+### baasicArticleService.subscriptions.section.subscribe() 
+
+Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the article module.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.section.subscribe(user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.section.isSubscribed() 
+
+Returns a promise that is resolved once the isSubscribed action has been performed. This action checks if a user is subscribed to the article module.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.section.isSubscribed(user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.section.unSubscribe() 
+
+Returns a promise that is resolved once the unSubscribe action has been performed. This action checks unsubscribes a user from the article module.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.section.unSubscribe(user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.article.subscribe() 
+
+Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the specified article.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.article.subscribe(article, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.article.isSubscribed() 
+
+Returns a promise that is resolved once the isSubscribed action has been performed. This action checks if a user is subscribed to the specified article.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.article.isSubscribed(article, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.article.unSubscribe() 
+
+Returns a promise that is resolved once the unSubscribe action has been performed. This action checks unsubscribes a user from the specified article.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.article.unSubscribe(article, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.tags.subscribe() 
+
+Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the specified article tag.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.tags.subscribe(tag, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.tags.isSubscribed() 
+
+Returns a promise that is resolved once the isSubscribed action has been performed. This action checks if a user is subscribed to the specified article tag.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.tags.isSubscribed(tag, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.tags.unSubscribe() 
+
+Returns a promise that is resolved once the unSubscribe action has been performed. This action checks unsubscribes a user from the specified article tag.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.tags.unSubscribe(tag, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.ratings.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the specified article rating resource.
+
+
+**Example**:
+```js
+baasicArticleService.ratings.get('<article-id>', '<rating-id>')
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
 ```
 
 
@@ -520,7 +690,7 @@ var uri = params['model'].links('comment-approve').href;
 **Example**:
 ```js
 // articleComment is a resource previously fetched using get action.				 
-baasicArticleService.comments.approve(articleComment)
+baasicArticleService.comments.approve(articleComment, commentOptions)
 .success(function (data) {
   // perform success action here
 })
@@ -669,7 +839,7 @@ var uri = params['model'].links('comment-report').href;
 **Example**:
 ```js
 // articleComment is a resource previously fetched using get action.				 
-baasicArticleService.comments.report(articleComment)
+baasicArticleService.comments.report(articleComment, commentOptions)
 .success(function (data) {
   // perform success action here
 })
@@ -746,7 +916,7 @@ var uri = params['model'].links('comment-approve').href;
 **Example**:
 ```js
 // articleCommentReply is a resource previously fetched using get action.				 
-baasicArticleService.comments.replies.approve(articleCommentReply)
+baasicArticleService.comments.replies.approve(articleCommentReply, commentOptions)
 .success(function (data) {
   // perform success action here
 })
@@ -895,7 +1065,7 @@ var uri = params['model'].links('comment-report').href;
 **Example**:
 ```js
 // articleCommentReply is a resource previously fetched using get action.				 
-baasicArticleService.comments.replies.report(articleCommentReply)
+baasicArticleService.comments.replies.report(articleCommentReply, commentOptions)
 .success(function (data) {
   // perform success action here
 })

@@ -29,7 +29,7 @@ var uri = params['model'].links('comment-approve').href;
 **Example**:
 ```js
 // articleCommentReply is a resource previously fetched using get action.				 
-baasicArticleCommentRepliesService.approve(articleCommentReply)
+baasicArticleCommentRepliesService.approve(articleCommentReply, commentOptions)
 .success(function (data) {
 // perform success action here
 })
@@ -156,7 +156,7 @@ var uri = params['model'].links('comment-report').href;
 **Example**:
 ```js
 // articleCommentReply is a resource previously fetched using get action.				 
-baasicArticleCommentRepliesService.report(articleCommentReply)
+baasicArticleCommentRepliesService.report(articleCommentReply, commentOptions)
 .success(function (data) {
 // perform success action here
 })

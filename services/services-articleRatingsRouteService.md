@@ -6,6 +6,17 @@ Baasic Article Ratings Route Service provides Baasic route templates which can b
 
 * * *
 
+### baasicArticleRatingsRouteService.create() 
+
+Parses create article rating route; this URI does not support any additional embed items.
+
+
+**Example**:
+```js
+baasicArticleRatingsRouteService.create.expand({});
+```
+
+
 ### baasicArticleRatingsRouteService.find() 
 
 Parses find article rating route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing article rating properties using the phrase or BQL (Baasic Query Language) search.- `page` - A value used to set the page number, i.e. to retrieve certain article rating subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article rating property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.

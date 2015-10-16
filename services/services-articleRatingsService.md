@@ -6,6 +6,27 @@ Baasic Article Ratings Service provides an easy way to consume Baasic Article Ra
 
 * * *
 
+### baasicArticleRatingsService.create() 
+
+Returns a promise that is resolved once the create article rating action has been performed; this action creates a new rating for an article.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.create({
+articleId : '<article-id>',
+rating : 5,
+userId : '<user-id>'
+})
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
 ### baasicArticleRatingsService.find() 
 
 Returns a promise that is resolved once the find action has been performed. Success response returns a list of article rating resources matching the given criteria.

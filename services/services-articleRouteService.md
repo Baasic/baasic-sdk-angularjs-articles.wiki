@@ -82,6 +82,139 @@ baasicArticleRouteService.parse(
 ```
 
 
+### baasicArticleRouteService.subscriptions.section.subscribe() 
+
+Parses get article section subscribe route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.section.subscribe.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.section.isSubscribed() 
+
+Parses get article section isSubscribed route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.section.isSubscribed.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.unSubscribe.unSubscribe() 
+
+Parses get article section unSubscribe route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.section.unSubscribe.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.article.subscribe() 
+
+Parses get article subscribe route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.article.subscribe.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.article.isSubscribed() 
+
+Parses get article isSubscribed route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.article.isSubscribed.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.article.unSubscribe() 
+
+Parses get article unSubscribe route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.article.unSubscribe.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.tags.subscribe() 
+
+Parses get article tags subscribe route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.tags.subscribe.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.tags.isSubscribed() 
+
+Parses get article tags isSubscribed route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.tags.isSubscribed.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.subscriptions.tags.unSubscribe() 
+
+Parses get article tags unSubscribe route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.tags.unSubscribe.expand(
+    {username: '<userName>'}
+);   
+```
+
+
+### baasicArticleRouteService.ratings.get() 
+
+Parses get article rating route which must be expanded with the Id of the previously created article rating resource in the system and the ArticleId. Additional expand supported items are:- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicArticleRouteService.ratings.get.expand(
+        {
+            articleId: '<article-id>'
+            id: '<articleRating-id>'
+        }
+    );               
+```
+
+
 ### baasicArticleRouteService.ratings.find() 
 
 Parses find article rating route which can be expanded with additional options. Supported items are: - `articleId` - Id of the article.- `page` - A value used to set the page number, i.e. to retrieve certain article rating subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article rating property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
@@ -90,7 +223,7 @@ Parses find article rating route which can be expanded with additional options. 
 **Example**:
 ```js
 baasicArticleRouteService.ratings.find.expand(
-	{articleId`: '<article-id>'}
+	{articleId: '<article-id>'}
 );               
 ```
 
