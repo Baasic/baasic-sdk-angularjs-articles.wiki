@@ -32,7 +32,7 @@ id: '<comment-id>'
 ```
 
 
-### baasicArticleCommentsRouteService.comments.create() 
+### baasicArticleCommentsRouteService.create() 
 
 Parses create route; this URI template doesnt support any additional options.
 

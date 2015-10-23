@@ -82,118 +82,53 @@ baasicArticleRouteService.parse(
 ```
 
 
-### baasicArticleRouteService.subscriptions.section.subscribe() 
+### baasicArticleRouteService.subscriptions.find() 
 
-Parses get article section subscribe route which must be expanded with the username or email of the subscriber.
+Parses find article subscribers route which can be expanded with additional options. Supported items are:- `searchQuery` - A string value used to identify article subscriber resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article subscriber subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article subscriber property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.section.subscribe.expand(
+baasicArticleRouteService.subscriptions.find.expand({
+  searchQuery: '<search-phrase>'
+});
+```
+
+
+### baasicArticleRouteService.subscriptions.moduleSubscribe() 
+
+Parses module subscribe route which must be expanded with the username or email of the subscriber.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.articleModuleSubscribe.expand(
     {username: '<userName>'}
 );   
 ```
 
 
-### baasicArticleRouteService.subscriptions.section.isSubscribed() 
+### baasicArticleRouteService.subscriptions.articleSubscribe() 
 
-Parses get article section isSubscribed route which must be expanded with the username or email of the subscriber.
+Parses article subscribe route which must be expanded with the username or email of the subscriber.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.section.isSubscribed.expand(
+baasicArticleRouteService.subscriptions.articleSubscribe.expand(
     {username: '<userName>'}
 );   
 ```
 
 
-### baasicArticleRouteService.subscriptions.unSubscribe.unSubscribe() 
+### baasicArticleRouteService.subscriptions.tagSubscribe() 
 
-Parses get article section unSubscribe route which must be expanded with the username or email of the subscriber.
-
-
-**Example**:
-```js
-baasicArticleRouteService.subscriptions.section.unSubscribe.expand(
-    {username: '<userName>'}
-);   
-```
-
-
-### baasicArticleRouteService.subscriptions.article.subscribe() 
-
-Parses get article subscribe route which must be expanded with the username or email of the subscriber.
+Parses article tags subscribe route which must be expanded with the username or email of the subscriber.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.article.subscribe.expand(
-    {username: '<userName>'}
-);   
-```
-
-
-### baasicArticleRouteService.subscriptions.article.isSubscribed() 
-
-Parses get article isSubscribed route which must be expanded with the username or email of the subscriber.
-
-
-**Example**:
-```js
-baasicArticleRouteService.subscriptions.article.isSubscribed.expand(
-    {username: '<userName>'}
-);   
-```
-
-
-### baasicArticleRouteService.subscriptions.article.unSubscribe() 
-
-Parses get article unSubscribe route which must be expanded with the username or email of the subscriber.
-
-
-**Example**:
-```js
-baasicArticleRouteService.subscriptions.article.unSubscribe.expand(
-    {username: '<userName>'}
-);   
-```
-
-
-### baasicArticleRouteService.subscriptions.tags.subscribe() 
-
-Parses get article tags subscribe route which must be expanded with the username or email of the subscriber.
-
-
-**Example**:
-```js
-baasicArticleRouteService.subscriptions.tags.subscribe.expand(
-    {username: '<userName>'}
-);   
-```
-
-
-### baasicArticleRouteService.subscriptions.tags.isSubscribed() 
-
-Parses get article tags isSubscribed route which must be expanded with the username or email of the subscriber.
-
-
-**Example**:
-```js
-baasicArticleRouteService.subscriptions.tags.isSubscribed.expand(
-    {username: '<userName>'}
-);   
-```
-
-
-### baasicArticleRouteService.subscriptions.tags.unSubscribe() 
-
-Parses get article tags unSubscribe route which must be expanded with the username or email of the subscriber.
-
-
-**Example**:
-```js
-baasicArticleRouteService.subscriptions.tags.unSubscribe.expand(
+baasicArticleRouteService.subscriptions.tagSubscribe.expand(
     {username: '<userName>'}
 );   
 ```

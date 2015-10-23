@@ -277,14 +277,37 @@ baasicArticleService.routeService.get.expand(expandObject);
 ```
 
 
-### baasicArticleService.subscriptions.section.subscribe() 
+### baasicArticleService.subscriptions.find() 
+
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of article subscriber resources matching the given criteria.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.find({
+pageNumber : 1,
+pageSize : 10,
+orderBy : '<field>',
+orderDirection : '<asc|desc>',
+search : '<search-phrase>'
+})
+.success(function (collection) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});    
+```
+
+
+### baasicArticleService.subscriptions.articleModule.subscribe() 
 
 Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the article module.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.section.subscribe(user)
+baasicArticleService.subscriptions.articleModule.subscribe(user)
 .success(function (data) {
 // perform success action here
 })
@@ -294,14 +317,14 @@ baasicArticleService.subscriptions.section.subscribe(user)
 ```
 
 
-### baasicArticleService.subscriptions.section.isSubscribed() 
+### baasicArticleService.subscriptions.articleModule.isSubscribed() 
 
 Returns a promise that is resolved once the isSubscribed action has been performed. This action checks if a user is subscribed to the article module.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.section.isSubscribed(user)
+baasicArticleService.subscriptions.articleModule.isSubscribed(user)
 .success(function (data) {
 // perform success action here
 })
@@ -311,14 +334,14 @@ baasicArticleService.subscriptions.section.isSubscribed(user)
 ```
 
 
-### baasicArticleService.subscriptions.section.unSubscribe() 
+### baasicArticleService.subscriptions.articleModule.unSubscribe() 
 
 Returns a promise that is resolved once the unSubscribe action has been performed. This action checks unsubscribes a user from the article module.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.section.unSubscribe(user)
+baasicArticleService.subscriptions.articleModule.unSubscribe(user)
 .success(function (data) {
 // perform success action here
 })
@@ -379,14 +402,14 @@ baasicArticleService.subscriptions.article.unSubscribe(article, user)
 ```
 
 
-### baasicArticleService.subscriptions.tags.subscribe() 
+### baasicArticleService.subscriptions.tag.subscribe() 
 
 Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the specified article tag.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.tags.subscribe(tag, user)
+baasicArticleService.subscriptions.tag.subscribe(tag, user)
 .success(function (data) {
 // perform success action here
 })
@@ -396,14 +419,14 @@ baasicArticleService.subscriptions.tags.subscribe(tag, user)
 ```
 
 
-### baasicArticleService.subscriptions.tags.isSubscribed() 
+### baasicArticleService.subscriptions.tag.isSubscribed() 
 
 Returns a promise that is resolved once the isSubscribed action has been performed. This action checks if a user is subscribed to the specified article tag.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.tags.isSubscribed(tag, user)
+baasicArticleService.subscriptions.tag.isSubscribed(tag, user)
 .success(function (data) {
 // perform success action here
 })
@@ -413,14 +436,14 @@ baasicArticleService.subscriptions.tags.isSubscribed(tag, user)
 ```
 
 
-### baasicArticleService.subscriptions.tags.unSubscribe() 
+### baasicArticleService.subscriptions.tag.unSubscribe() 
 
 Returns a promise that is resolved once the unSubscribe action has been performed. This action checks unsubscribes a user from the specified article tag.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.tags.unSubscribe(tag, user)
+baasicArticleService.subscriptions.tag.unSubscribe(tag, user)
 .success(function (data) {
 // perform success action here
 })
@@ -700,6 +723,28 @@ baasicArticleService.comments.approve(articleComment, commentOptions)
 ```
 
 
+### baasicArticleService.comments.unapprove() 
+
+Returns a promise that is resolved once the unapprove article comment action has been performed. This action sets the status of an article comment to "unapproved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unapprove').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.unapprove(articleComment, commentOptions)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
 ### baasicArticleService.comments.create() 
 
 Returns a promise that is resolved once the create article comment action has been performed; this action creates a new comment for an article.
@@ -757,6 +802,28 @@ var uri = params['model'].links('comment-flag').href;
 ```js
 // articleComment is a resource previously fetched using get action.				 
 baasicArticleService.comments.flag(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.unflag() 
+
+Returns a promise that is resolved once the unflag article comment action has been performed. This action removes the "flagged" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unflag').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.unflag(articleComment)
 .success(function (data) {
   // perform success action here
 })
@@ -827,7 +894,7 @@ baasicArticleService.comments.removeAll(articleComment)
 ```
 
 
-### baasicArticleService.comments.reported() 
+### baasicArticleService.comments.reporte() 
 
 Returns a promise that is resolved once the report article comment action has been performed. This action sets the status of an article comment to "reported". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
@@ -840,6 +907,28 @@ var uri = params['model'].links('comment-report').href;
 ```js
 // articleComment is a resource previously fetched using get action.				 
 baasicArticleService.comments.report(articleComment, commentOptions)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.unreport() 
+
+Returns a promise that is resolved once the unreport article comment action has been performed. This action removes the "reported" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unreport').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.unreport(articleComment, commentOptions)
 .success(function (data) {
   // perform success action here
 })
@@ -862,6 +951,28 @@ var uri = params['model'].links('comment-spam').href;
 ```js
 // articleComment is a resource previously fetched using get action.				 
 baasicArticleService.comments.spam(articleComment)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.unspam() 
+
+Returns a promise that is resolved once the unspam article comment action has been performed. This action removes the "spam" comment flag. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unspam').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleService.comments.unspam(articleComment)
 .success(function (data) {
   // perform success action here
 })
@@ -917,6 +1028,28 @@ var uri = params['model'].links('comment-approve').href;
 ```js
 // articleCommentReply is a resource previously fetched using get action.				 
 baasicArticleService.comments.replies.approve(articleCommentReply, commentOptions)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.unapprove() 
+
+Returns a promise that is resolved once the unapprove article comment reply action has been performed. This action sets the status of an article comment reply to "unapproved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-unapprove').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.unapprove(articleCommentReply, commentOptions)
 .success(function (data) {
   // perform success action here
 })
@@ -983,6 +1116,28 @@ var uri = params['model'].links('comment-flag').href;
 ```js
 // articleCommentReply is a resource previously fetched using get action.				 
 baasicArticleService.comments.replies.flag(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.unflag() 
+
+Returns a promise that is resolved once the unflag article comment reply action has been performed. This action removes the "flagged" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-unflag').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.unflag(articleCommentReply)
 .success(function (data) {
   // perform success action here
 })
@@ -1075,6 +1230,28 @@ baasicArticleService.comments.replies.report(articleCommentReply, commentOptions
 ```
 
 
+### baasicArticleService.comments.replies.unreport() 
+
+Returns a promise that is resolved once the unreport article comment reply action has been performed. This action removes the "reported" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-unreport').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.unreport(articleCommentReply, commentOptions)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
 ### baasicArticleService.comments.replies.spam() 
 
 Returns a promise that is resolved once the mark as spam article comment reply action has been performed. This action sets the status of an article comment reply to "spam". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
@@ -1088,6 +1265,28 @@ var uri = params['model'].links('comment-spam').href;
 ```js
 // articleCommentReply is a resource previously fetched using get action.				 
 baasicArticleService.comments.replies.spam(articleCommentReply)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicArticleService.comments.replies.unspam() 
+
+Returns a promise that is resolved once the unspam article comment reply action has been performed. This action removes the "spam" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleCommentReply);
+var uri = params['model'].links('comment-unspam').href;
+```
+
+
+**Example**:
+```js
+// articleCommentReply is a resource previously fetched using get action.				 
+baasicArticleService.comments.replies.unspam(articleCommentReply)
 .success(function (data) {
   // perform success action here
 })

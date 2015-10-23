@@ -39,6 +39,28 @@ baasicArticleCommentsService.approve(articleComment, commentOptions)
 ```
 
 
+### baasicArticleCommentsService.unapprove() 
+
+Returns a promise that is resolved once the unapprove article comment action has been performed. This action sets the status of an article comment to "unapproved" status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unapprove').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleCommentsService.unapprove(articleComment)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});		
+```
+
+
 ### baasicArticleCommentsService.create() 
 
 Returns a promise that is resolved once the create article comment action has been performed; this action creates a new comment for an article.
@@ -96,6 +118,28 @@ var uri = params['model'].links('comment-flag').href;
 ```js
 // articleComment is a resource previously fetched using get action.				 
 baasicArticleCommentsService.flag(articleComment)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});		
+```
+
+
+### baasicArticleCommentsService.unflag() 
+
+Returns a promise that is resolved once the unflag article comment action has been performed. This action removes the "flagged" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unflag').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleCommentsService.unflag(articleComment)
 .success(function (data) {
 // perform success action here
 })
@@ -166,6 +210,28 @@ baasicArticleCommentsService.report(articleComment, commentOptions)
 ```
 
 
+### baasicArticleCommentsService.unreport() 
+
+Returns a promise that is resolved once the unreport article comment action has been performed. This action removes the "reported" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unreport').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.				 
+baasicArticleCommentsService.unreport(articleComment)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});		
+```
+
+
 ### baasicArticleCommentsService.spam() 
 
 Returns a promise that is resolved once the mark as spam article comment action has been performed. This action sets the status of an article comment to "spam". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
@@ -179,6 +245,28 @@ var uri = params['model'].links('comment-spam').href;
 ```js
 // articleComment is a resource previously fetched using get action.		 
 baasicArticleCommentsService.spam(articleComment)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});		
+```
+
+
+### baasicArticleCommentsService.unspam() 
+
+Returns a promise that is resolved once the unspam article comment action has been performed. This action removes the "spam" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentsRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(articleComment);
+var uri = params['model'].links('comment-unspam').href;
+```
+
+
+**Example**:
+```js
+// articleComment is a resource previously fetched using get action.		 
+baasicArticleCommentsService.unspam(articleComment)
 .success(function (data) {
 // perform success action here
 })
