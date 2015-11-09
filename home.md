@@ -5,17 +5,30 @@ Baasic AngularJS Articles services and their functions can be found bellow. For 
 ### SDK Documentation
 * [Baasic Core SDK Documentation](../../baasic-sdk-angularjs-core/wiki)
 * [Baasic Application Settings SDK Documentation](../../baasic-sdk-angularjs-app-settings/wiki)
-* [Baasic Security SDK Documentation](../../baasic-sdk-angularjs-security/wiki)
+* [Baasic Dynamic Resource SDK Documentation](../../baasic-sdk-angularjs-dynamic-resource/wiki)
 * [Baasic Membership SDK Documentation](../../baasic-sdk-angularjs-membership/wiki)
 * [Baasic Key Value SDK Documentation](../../baasic-sdk-angularjs-key-value/wiki)
+* [Baasic Security SDK Documentation](../../baasic-sdk-angularjs-security/wiki)
+* [Baasic User Profile SDK Documentation](../../..baasic-sdk-angularjs-user-profile/wiki)
 * [Baasic Value Set SDK Documentation](../../baasic-sdk-angularjs-value-set/wiki)
-* [Baasic Dynamic Resource SDK Documentation](../../baasic-sdk-angularjs-dynamic-resource/wiki)
 
 ### baasicArticleService
 
 Baasic Articles Service provides an easy way to consume Baasic Articles REST API.
 
 For more information please see [articleService](services-articleService) documentation.
+
+### baasicArticleCommentsService
+
+Baasic Article Comments Service provides an easy way to consume Baasic Article Comments REST routes. `baasicArticleCommentsService` functions enable performing standard CRUD operations directly on article comment resources, whereas the `baasicArticleService` functions allow management between article and article comment.
+
+For more information please see [articleCommentsService](services-articleCommentsService) documentation.
+
+### baasicArticleCommentRepliesService
+
+Baasic Article Comment Replies Service provides an easy way to consume Baasic Article Comment Replies REST routes. `baasicArticleCommentRepliesService` functions enable performing standard CRUD operations directly on article comment reply resources, whereas the `baasicArticleService` functions allow management between article and article comment replies.
+
+For more information please see [articleCommentRepliesService](services-articleCommentRepliesService) documentation.
 
 ### baasicArticleRatingsService
 
