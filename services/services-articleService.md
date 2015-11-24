@@ -277,6 +277,17 @@ baasicArticleService.routeService.get.expand(expandObject);
 ```
 
 
+### baasicArticleService.subscriptions.statuses() 
+
+Contains a refrerence to valid list of article subscription statuses. It returns an object containing all article subscription statuses.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.statuses.section;
+```
+
+
 ### baasicArticleService.subscriptions.find() 
 
 Returns a promise that is resolved once the find action has been performed. Success response returns a list of article subscriber resources matching the given criteria.
@@ -297,6 +308,23 @@ search : '<search-phrase>'
 .error(function (response, status, headers, config) {
 // perform error handling here
 });    
+```
+
+
+### baasicArticleService.subscriptions.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the specified article subscriber resource.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.get('<subscriber-id>')
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
 ```
 
 
