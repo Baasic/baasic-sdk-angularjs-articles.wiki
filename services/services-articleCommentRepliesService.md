@@ -8,7 +8,7 @@ Baasic Article Comment Replies Service provides an easy way to consume Baasic Ar
 
 ### baasicArticleCommentRepliesService.statuses() 
 
-Contains a refrerence to valid list of article comment statuses. It returns an object containing all article comment statuses.
+Contains a refrerence to valid list of article comment reply states. It returns an object containing all article comment reply states.
 
 
 **Example**:
@@ -19,7 +19,7 @@ baasicArticleCommentRepliesService.statuses.approved;
 
 ### baasicArticleCommentRepliesService.approve() 
 
-Returns a promise that is resolved once the approve article comment reply action has been performed. This action sets the status of an article comment reply to "approved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the approve article comment reply action has been performed. This action sets the state of an article comment reply to "approved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-approve').href;
@@ -41,7 +41,7 @@ baasicArticleCommentRepliesService.approve(articleCommentReply, commentOptions)
 
 ### baasicArticleCommentRepliesService.unapprove() 
 
-Returns a promise that is resolved once the unapprove article comment reply action has been performed. This action sets the status of an article comment reply to "unapproved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the unapprove article comment reply action has been performed. This action sets the state of an article comment reply to "unapproved". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-unapprove').href;
@@ -107,7 +107,7 @@ search : '<search-phrase>'
 
 ### baasicArticleCommentRepliesService.flag() 
 
-Returns a promise that is resolved once the flag article comment reply action has been performed. This action sets the status of an article comment reply to "flagged". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the flag article comment reply action has been performed. This action sets the state of an article comment reply to "flagged". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-flag').href;
@@ -129,7 +129,7 @@ baasicArticleCommentRepliesService.flag(articleCommentReply)
 
 ### baasicArticleCommentRepliesService.unflag() 
 
-Returns a promise that is resolved once the unflag article comment reply action has been performed. This action removes the "flagged" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the unflag article comment reply action has been performed. This action removes the "flagged" comment reply state. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-unflag').href;
@@ -190,7 +190,7 @@ baasicArticleCommentRepliesService.remove(articleCommentReply)
 
 ### baasicArticleCommentRepliesService.report() 
 
-Returns a promise that is resolved once the report article comment reply action has been performed. This action sets the status of an article comment reply to "reported". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the report article comment reply action has been performed. This action sets the state of an article comment reply to "reported". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-report').href;
@@ -212,7 +212,7 @@ baasicArticleCommentRepliesService.report(articleCommentReply, commentOptions)
 
 ### baasicArticleCommentRepliesService.unreport() 
 
-Returns a promise that is resolved once the unreport article comment reply action has been performed. This action removes the "reported" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the unreport article comment reply action has been performed. This action removes the "reported" comment reply state. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-unreport').href;
@@ -234,7 +234,7 @@ baasicArticleCommentRepliesService.unreport(articleCommentReply)
 
 ### baasicArticleCommentRepliesService.spam() 
 
-Returns a promise that is resolved once the mark as spam article comment reply action has been performed. This action sets the status of an article comment reply to "spam". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the mark as spam article comment reply action has been performed. This action sets the state of an article comment reply to "spam". This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-spam').href;
@@ -256,7 +256,7 @@ baasicArticleCommentRepliesService.spam(articleCommentReply)
 
 ### baasicArticleCommentRepliesService.unspam() 
 
-Returns a promise that is resolved once the unspam article comment reply action has been performed. This action removes the "spam" comment status. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the unspam article comment reply action has been performed. This action removes the "spam" comment reply state. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicarticleCommentRepliesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.updateParams(articleCommentReply);
 var uri = params['model'].links('comment-unspam').href;

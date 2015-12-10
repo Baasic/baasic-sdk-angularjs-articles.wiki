@@ -8,7 +8,7 @@ Baasic Article Comment Replies Route Service provides Baasic route templates whi
 
 ### baasicArticleCommentRepliesRouteService.find() 
 
-Parses find route which can be expanded with additional options. Supported items are:- `searchQuery` - A string value used to identify article comment reply resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment reply subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment reply property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment statuses that specify where search should be done (Allowed statuses: Approved, Spam, Reported, Flagged and UnApproved).
+Parses find route which can be expanded with additional options. Supported items are:- `searchQuery` - A string value used to identify article comment reply resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment reply subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment reply property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment reply states that specify where search should be done (Allowed states: Approved, Spam, Reported, Flagged and UnApproved).
 
 
 **Example**:

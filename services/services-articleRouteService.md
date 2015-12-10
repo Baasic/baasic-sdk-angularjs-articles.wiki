@@ -82,22 +82,9 @@ baasicArticleRouteService.parse(
 ```
 
 
-### baasicArticleRouteService.subscriptions.get() 
-
-Parses get article subscriber route which can be expanded with additional options. Supported items are:- `id` - Id which uniquely identifies article subscriber resource that needs to be retrieved.- `embed` - Comma separated list of resources to be contained within the current representation.
-
-
-**Example**:
-```js
-baasicArticleRouteService.subscriptions.get.expand({
-  id: '<subscriber-id>'
-});
-```
-
-
 ### baasicArticleRouteService.subscriptions.find() 
 
-Parses find article subscribers route which can be expanded with additional options. Supported items are:- `searchQuery` - A string value used to identify article subscriber resources using the phrase search.- `statuses` - Comma separated list of article comment statuses that specify where search should be done (Allowed statuses: Section, Article and Tag).- `page` - A value used to set the page number, i.e. to retrieve certain article subscriber subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article subscriber property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses find article subscribers route which can be expanded with additional options. Supported items are:- `searchQuery` - A string value used to identify article subscriber resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article subscriber subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article subscriber property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
@@ -277,7 +264,7 @@ baasicArticleRouteService.tags.parse(
 
 ### baasicArticleRouteService.comments.find() 
 
-Parses find article comments route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `searchQuery` - A string value used to identify article comment resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment statuses that specify where search should be done (Allowed statuses: Approved, Spam, Reported, Flagged and UnApproved).
+Parses find article comments route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `searchQuery` - A string value used to identify article comment resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment states that specify where search should be done (Allowed states: Approved, Spam, Reported, Flagged and UnApproved).
 
 
 **Example**:
@@ -332,7 +319,7 @@ baasicArticleRouteService.comments.parse(
 
 ### baasicArticleRouteService.comments.replies.find() 
 
-Parses find article comment replies route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `commentId` - Id of the parent comment.- `searchQuery` - A string value used to identify article comment reply resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment reply subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment reply property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment statuses that specify where search should be done (Allowed statuses: Approved, Spam, Reported, Flagged and UnApproved).
+Parses find article comment replies route which can be expanded with additional options. Supported items are:- `articleId` - Id of the article.- `commentId` - Id of the parent comment.- `searchQuery` - A string value used to identify article comment reply resources using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain article comment reply subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article comment reply property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.- `statuses` - Comma separated list of article comment reply states that specify where search should be done (Allowed states: Approved, Spam, Reported, Flagged and UnApproved).
 
 
 **Example**:
