@@ -1,6 +1,6 @@
 # baasicArticleService
 
-Baasic Articles Service provides an easy way to consume Baasic Articles REST API end-points. In order to obtain a needed routes `baasicArticleService` uses `baasicArticleRouteService`.
+Baasic Articles Service provides an easy way to consume Baasic Articles REST API end-points. In order to obtain needed routes `baasicArticleService` uses `baasicArticleRouteService`.
 
 
 
@@ -8,7 +8,7 @@ Baasic Articles Service provides an easy way to consume Baasic Articles REST API
 
 ### baasicArticleService.statuses() 
 
-Contains a refrerence to valid list of article statuses. It returns an object containing all article statuses: `{ draft: 1, published: 2, archive: 4 }`
+Contains a reference to valid list of article statuses. It returns an object containing all article statuses: `{ draft: 1, published: 2, archive: 4 }`
 
 
 **Example**:
@@ -24,7 +24,7 @@ Parses article object and updates slug of an article.
 
 **Example**:
 ```js
-baasicArticleService.updateslug(article);
+baasicArticleService.updateSlug(article);
 ```
 
 
@@ -89,9 +89,9 @@ Returns a promise that is resolved once the create article action has been perfo
 baasicArticleService.create({
   publishDate : new Date(),
   title : '<title>',
-  content : '<content>'
+  content : '<content>',
   slug : '',
-  status : baasicArticleService.statuses.draft;
+  status : baasicArticleService.statuses.draft,
   $tags : ['<tag1>', '<tag2>']
 })
 .success(function (data) {
@@ -268,7 +268,7 @@ baasicArticleService.purge({})
 
 ### baasicArticleService.subscriptions.statuses() 
 
-Contains a refrerence to valid list of article subscription statuses. It returns an object containing all article subscription statuses.
+Contains a reference to valid list of article subscription statuses. It returns an object containing all article subscription statuses.
 
 
 **Example**:
@@ -709,7 +709,7 @@ baasicArticleService.tags.removeAll(article)
 
 ### baasicArticleService.comments.statuses() 
 
-Contains a refrerence to valid list of article comment states. It returns an object containing all article comment states.
+Contains a reference to valid list of article comment states. It returns an object containing all article comment states.
 
 
 **Example**:
@@ -1023,7 +1023,7 @@ baasicArticleService.comments.update(articleComment)
 
 ### baasicArticleService.comments.replies.statuses() 
 
-Contains a refrerence to valid list of article comment reply states. It returns an object containing all article comment reply states.
+Contains a reference to valid list of article comment reply states. It returns an object containing all article comment reply states.
 
 
 **Example**:
