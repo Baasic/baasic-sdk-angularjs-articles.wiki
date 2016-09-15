@@ -388,6 +388,172 @@ baasicArticleRouteService.comments.replies.parse(
 ```
 
 
+### baasicArticleRouteService.files.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [GitHub](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+baasicArticleRouteService.files.parse(
+  '<route>/{?embed,fields,options}').expand({
+  embed : '<embedded-resource>'
+});
+```
+
+
+### baasicArticleRouteService.files.find() 
+
+Parses find route which should be expanded with articleId additionally it can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing file properties using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain file subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the file property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicArticleRouteService.files.find.expand(
+    {
+        articleId: '<article-id>',
+        searchQuery: '<search-phrase>'
+    }
+);               
+```
+
+
+### baasicArticleRouteService.files.get() 
+
+Parses get route; this route should be expanded with the Id of the file resource and parent articleId.
+
+
+**Example**:
+```js
+baasicArticleRouteService.get.expand(
+    {
+        articleId: '<article-id>',
+        id: '<file-id>'
+    }
+);               
+```
+
+
+### baasicArticleRouteService.files.link() 
+
+Parses link route; this URI template should be expanded with the parent articleId.
+
+
+**Example**:
+```js
+baasicArticleRouteService.link.expand({articleId: '<article-id>'});              
+```
+
+
+### baasicArticleRouteService.files.streams.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [GitHub](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+baasicArticleRouteService.files.streams.parse(
+'<route>/{?embed,fields,options}').expand({
+embed : '<embedded-resource>'
+});
+```
+
+
+### baasicArticleRouteService.files.streams.get() 
+
+Parses get route; this route should be expanded with id or path of desired file stream and parent articleId. Additional supported items are:- `width` - width of desired derived image.- `height` - height of desired derived image.
+
+
+**Example**:
+```js
+baasicArticleRouteService.streams.get.expand(
+    {
+        id: '<path>',
+        articleId: '<article-id>'
+    },
+);               
+```
+
+
+### baasicArticleRouteService.files.streams.create() 
+
+Parses create route; this route should be expanded with the path which indicates where the stream will be saved and additionally it should be expanded with parent articleId.
+
+
+**Example**:
+```js
+baasicArticleRouteService.streams.create.expand(
+    {
+        path: '<path>',
+        articleId: '<article-id>'
+    }
+);               
+```
+
+
+### baasicArticleRouteService.files.streams.update() 
+
+Parses update route; this route should be expanded with the id or path of the previously saved resource and parent articleId. Additional supported items are:- `width` - width of derived image to update.- `height` - height of derived image to update.
+
+
+**Example**:
+```js
+baasicArticleRouteService.streams.update.expand(
+    {
+        id: '<path>',
+        articleId: '<article-id>'
+    }
+);               
+```
+
+
+### baasicArticleRouteService.files.batch.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [GitHub](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+baasicArticleRouteService.files.streams.parse(
+'<route>/{?embed,fields,options}').expand({
+embed : '<embedded-resource>'
+});
+```
+
+
+### baasicArticleRouteService.files.batch.unlink() 
+
+Parses unlink route; this URI template should be expanded with parent articleId.
+
+
+**Example**:
+```js
+baasicArticleRouteService.files..batch.unlink.expand({articleId: '<article-id>'});              
+```
+
+
+### baasicArticleRouteService.files.batch.update() 
+
+Parses update route; this URI template should be expanded with parent articleId.
+
+
+**Example**:
+```js
+baasicArticleRouteService.files.batch.update.expand({articleId: '<article-id>'});              
+```
+
+
+### baasicArticleRouteService.files.batch.link() 
+
+Parses update route; this URI template should be expanded with parent articleId.
+
+
+**Example**:
+```js
+baasicArticleRouteService.files.batch.link.expand({articleId: '<article-id>'});              
+```
+
+
 ### baasicArticleRouteService.acl.get() 
 
 Parses get article acl route; this URI template should be expanded with the Id of the article.

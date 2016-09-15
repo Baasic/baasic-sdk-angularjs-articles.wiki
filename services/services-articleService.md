@@ -47,17 +47,17 @@ Returns a promise that is resolved once the find action has been performed. Succ
 **Example**:
 ```js
 baasicArticleService.find({
-  pageNumber : 1,
-  pageSize : 10,
-  orderBy : '<field>',
-  orderDirection : '<asc|desc>',
-  search : '<search-phrase>'
+ pageNumber : 1,
+ pageSize : 10,
+ orderBy : '<field>',
+ orderDirection : '<asc|desc>',
+ search : '<search-phrase>'
 })
 .success(function (collection) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });    
 ```
 
@@ -71,10 +71,10 @@ Returns a promise that is resolved once the get action has been performed. Succe
 ```js
 baasicArticleService.get('<article-id>')
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });
 ```
 
@@ -87,18 +87,18 @@ Returns a promise that is resolved once the create article action has been perfo
 **Example**:
 ```js
 baasicArticleService.create({
-  publishDate : new Date(),
-  title : '<title>',
-  content : '<content>',
-  slug : '',
-  status : baasicArticleService.statuses.draft,
-  $tags : ['<tag1>', '<tag2>']
+ publishDate : new Date(),
+ title : '<title>',
+ content : '<content>',
+ slug : '',
+ status : baasicArticleService.statuses.draft,
+ $tags : ['<tag1>', '<tag2>']
 })
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });
 ```
 
@@ -118,10 +118,10 @@ var uri = params['model'].links('put').href;
 article.title = '<title>';
 baasicArticleService.update(article)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });
 ```
 
@@ -136,10 +136,10 @@ Returns a promise that is resolved once the saveDraft article action has been pe
 // article is a resource previously fetched using get action.
 baasicArticleService.saveDraft(article)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });
 ```
 
@@ -158,10 +158,10 @@ var uri = params['model'].links('delete').href;
 // article is a resource previously fetched using get action.				 
 baasicArticleService.remove(article)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });		
 ```
 
@@ -180,10 +180,10 @@ var uri = params['model'].links('archive').href;
 // article is a resource previously fetched using get action.				 
 baasicArticleService.archive(article, articleOptions)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });		
 ```
 
@@ -202,10 +202,10 @@ var uri = params['model'].links('restore').href;
 // article is a resource previously fetched using get action.				 
 baasicArticleService.restore(article)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });		
 ```
 
@@ -224,10 +224,10 @@ var uri = params['model'].links('unpublish').href;
 // article is a resource previously fetched using get action.				 
 baasicArticleService.unpublish(article)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });		
 ```
 
@@ -241,10 +241,10 @@ Returns a promise that is resolved once the publish article action has been perf
 ```js
 baasicArticleService.publish(article, articleOptions)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });		
 ```
 
@@ -258,10 +258,10 @@ Returns a promise that is resolved once the purge articles action has been perfo
 ```js
 baasicArticleService.purge({})
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });		
 ```
 
@@ -677,10 +677,10 @@ var uri = params['model'].links('delete').href;
 // articleTag is a resource previously fetched using get action.					 
 baasicArticleService.tags.remove(articleTag)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });		
 ```
 
@@ -1332,6 +1332,277 @@ baasicArticleService.comments.replies.update(articleCommentReply)
 .error(function (response, status, headers, config) {
   // perform error handling here
 });		
+```
+
+
+### baasicArticleService.files.find() 
+
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of file resources matching the given criteria.
+
+
+**Example**:
+```js
+baasicArticleService.files.find('<article-id>', {
+pageNumber : 1,
+pageSize : 10,
+orderBy : '<field>',
+orderDirection : '<asc|desc>',
+search : '<search-phrase>'
+})
+.success(function (collection) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});    
+```
+
+
+### baasicArticleService.files.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns requested file resource.
+
+
+**Example**:
+```js
+baasicArticleService.files.get('<article-id>', '<file-id>')
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.unlink() 
+
+Returns a promise that is resolved once the unlink action has been performed. This action will remove one or many file resources from the system if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply baasicArticleService route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(fileEntry);
+var uri = params['model'].links('unlink').href;
+```
+
+
+**Example**:
+```js
+// fileEntry is a file resource previously fetched using get action. The following action will remove the original file resource and all accompanying derived file resources.			 
+baasicArticleService.files.unlink(fileEntry)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.unlinkByArticle() 
+
+Returns a promise that is resolved once the unlink by article action has been performed. This action will remove all file resources from the system related to the requested article if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply baasicArticleService route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(fileEntry);
+var uri = params['model'].links('unlink-by-article').href;
+```
+
+
+**Example**:
+```js
+// fileEntry is a file resource previously fetched using get action.		 
+baasicArticleService.files.unlinkByArticle(fileEntry)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.update() 
+
+Returns a promise that is resolved once the update file action has been performed; this action will update a file resource if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicArticleService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.updateParams(fileEntry);
+var uri = params['model'].links('put').href;
+```
+
+
+**Example**:
+```js
+// fileEntry is a file resource previously fetched using get action.
+fileEntry.description = '<description>';
+baasicArticleService.files.update(fileEntry)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.link() 
+
+Returns a promise that is resolved once the link action has been performed; this action links file resource from other modules into the Article Files module (For example: file resources from the Media Vault module can be linked directly into the Article Files module).
+
+
+**Example**:
+```js
+baasicArticleService.files.link(fileObject)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.streams.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream if successfully completed. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will return a stream of the derived resource. Otherwise, stream of the original file resource will be retrieved.
+
+
+**Example**:
+```js
+// Request the original file stream              
+baasicArticleService.files.streams.get({id: '<path>'})
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});                    
+// Request derived file stream                
+baasicArticleService.files.streams.get({id: '<path>', width: <width>, height: <height>})
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.streams.getBlob() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream as a blob. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will return a blob of the derived file resource. Otherwise, blob of the original file resource will be retrieved. For more information on Blob objects please see [Blob Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Blob).
+
+
+**Example**:
+```js
+// Request the original blob                
+baasicArticleService.files.streams.getBlob('<article-id>', '<path>')
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+// Request derived blob                 
+baasicArticleService.files.streams.getBlob('<article-id>', {id: '<path>', width: <width>, height: <height>})
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.streams.update() 
+
+Returns a promise that is resolved once the update file stream action has been performed; this action will replace the existing stream with a new one. Alternatively, if a derived stream is being updated it will either create a new derived stream or replace the existing one. In order to update a derived stream, format needs to be passed (For example: `width` and `height` for the image type of file stream data type).
+
+
+**Example**:
+```js
+// Update original file stream 
+baasicArticleService.files.streams.update('<article-id>', '<path>', <file-stream>)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+// Update derived file stream 
+baasicArticleService.files.streams.update('<article-id>', {id: '<path>', width: <width>, height: <height>}, <file-stream>)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.streams.create() 
+
+Returns a promise that is resolved once the create file stream action has been performed; this action will upload the specified blob. For more information on Blob objects please see [Blob Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Blob).
+
+
+**Example**:
+```js
+baasicArticleService.files.streams.create('<article-id>', '<path>', <blob>)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.batch.unlink() 
+
+Returns a promise that is resolved once the unlink action has been performed. This action will remove file resources from the system if successfully completed. Specified file and all its accompanying derived resources will be removed from the system.
+
+
+**Example**:
+```js
+// Remove original file resources                
+baasicArticleService.files.batch.unlink('<article-id>', [{ id: '<file-id>' }])
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});		  
+```
+
+
+### baasicArticleService.files.batch.update() 
+
+Returns a promise that is resolved once the update action has been performed; this action updates specified file resources.
+
+
+**Example**:
+```js
+baasicArticleService.batch.update('<article-id>', files)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.files.batch.link() 
+
+Returns a promise that is resolved once the link action has been performed; this action links file resources from other modules into the Article Files module (For example: file resources from the Media Vault module can be linked directly into the Article Files module).
+
+
+**Example**:
+```js
+baasicArticleService.batch.link(files)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
 ```
 
 
