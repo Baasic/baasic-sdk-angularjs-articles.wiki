@@ -1467,7 +1467,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 **Example**:
 ```js
 // Request the original file stream              
-baasicArticleService.files.streams.get({id: '<path>'})
+baasicArticleService.files.streams.get({id: '<file-id>'})
 .success(function (data) {
 // perform success action here
 })
@@ -1475,7 +1475,7 @@ baasicArticleService.files.streams.get({id: '<path>'})
 // perform error handling here
 });                    
 // Request derived file stream                
-baasicArticleService.files.streams.get({id: '<path>', width: <width>, height: <height>})
+baasicArticleService.files.streams.get({id: '<file-id>', width: <width>, height: <height>})
 .success(function (data) {
 // perform success action here
 })
@@ -1493,7 +1493,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 **Example**:
 ```js
 // Request the original blob                
-baasicArticleService.files.streams.getBlob('<article-id>', '<path>')
+baasicArticleService.files.streams.getBlob('<article-id>', '<file-id>')
 .success(function (data) {
 // perform success action here
 })
@@ -1501,7 +1501,7 @@ baasicArticleService.files.streams.getBlob('<article-id>', '<path>')
 // perform error handling here
 });
 // Request derived blob                 
-baasicArticleService.files.streams.getBlob('<article-id>', {id: '<path>', width: <width>, height: <height>})
+baasicArticleService.files.streams.getBlob('<article-id>', {id: '<file-id>', width: <width>, height: <height>})
 .success(function (data) {
 // perform success action here
 })
@@ -1519,7 +1519,7 @@ Returns a promise that is resolved once the update file stream action has been p
 **Example**:
 ```js
 // Update original file stream 
-baasicArticleService.files.streams.update('<article-id>', '<path>', <file-stream>)
+baasicArticleService.files.streams.update('<article-id>', '<file-id>', <file-stream>)
 .success(function (data) {
 // perform success action here
 })
@@ -1527,7 +1527,7 @@ baasicArticleService.files.streams.update('<article-id>', '<path>', <file-stream
 // perform error handling here
 });
 // Update derived file stream 
-baasicArticleService.files.streams.update('<article-id>', {id: '<path>', width: <width>, height: <height>}, <file-stream>)
+baasicArticleService.files.streams.update('<article-id>', {id: '<file-id>', width: <width>, height: <height>}, <file-stream>)
 .success(function (data) {
 // perform success action here
 })
@@ -1544,7 +1544,7 @@ Returns a promise that is resolved once the create file stream action has been p
 
 **Example**:
 ```js
-baasicArticleService.files.streams.create('<article-id>', '<path>', <blob>)
+baasicArticleService.files.streams.create('<article-id>', '<filename>', <blob>)
 .success(function (data) {
 // perform success action here
 })

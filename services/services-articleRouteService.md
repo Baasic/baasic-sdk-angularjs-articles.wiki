@@ -461,14 +461,14 @@ embed : '<embedded-resource>'
 
 ### baasicArticleRouteService.files.streams.get() 
 
-Parses get route; this route should be expanded with id or path of desired file stream and parent articleId. Additional supported items are:- `width` - width of desired derived image.- `height` - height of desired derived image.
+Parses get route; this route should be expanded with id of desired file stream and parent articleId. Additional supported items are:- `width` - width of desired derived image.- `height` - height of desired derived image.
 
 
 **Example**:
 ```js
 baasicArticleRouteService.streams.get.expand(
     {
-        id: '<path>',
+        id: '<filename>',
         articleId: '<article-id>'
     },
 );               
@@ -477,14 +477,14 @@ baasicArticleRouteService.streams.get.expand(
 
 ### baasicArticleRouteService.files.streams.create() 
 
-Parses create route; this route should be expanded with the path which indicates where the stream will be saved and additionally it should be expanded with parent articleId.
+Parses create route; this route should be expanded with the filename which indicates where the stream will be saved and additionally it should be expanded with parent articleId.
 
 
 **Example**:
 ```js
 baasicArticleRouteService.streams.create.expand(
     {
-        path: '<path>',
+        filename: '<filename>',
         articleId: '<article-id>'
     }
 );               
@@ -493,14 +493,14 @@ baasicArticleRouteService.streams.create.expand(
 
 ### baasicArticleRouteService.files.streams.update() 
 
-Parses update route; this route should be expanded with the id or path of the previously saved resource and parent articleId. Additional supported items are:- `width` - width of derived image to update.- `height` - height of derived image to update.
+Parses update route; this route should be expanded with the id of the previously saved resource and parent articleId. Additional supported items are:- `width` - width of derived image to update.- `height` - height of derived image to update.
 
 
 **Example**:
 ```js
 baasicArticleRouteService.streams.update.expand(
     {
-        id: '<path>',
+        id: '<filename>',
         articleId: '<article-id>'
     }
 );               

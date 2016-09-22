@@ -51,20 +51,20 @@ Parses get route; this route should be expanded with id of desired file stream. 
 **Example**:
 ```js
 baasicArticleFilesRouteService.streams.get.expand(
-    {id: '<path>'}
+    {id: '<filename>'}
 );               
 ```
 
 
 ### baasicArticleFilesRouteService.streams.create() 
 
-Parses create route; this route should be expanded with the path which indicates where the stream will be saved.
+Parses create route; this route should be expanded with the filename which indicates where the stream will be saved.
 
 
 **Example**:
 ```js
 baasicArticleFilesRouteService.streams.create.expand(
-    {path: '<path>'}
+    {filename: '<filename>'}
 );               
 ```
 
@@ -77,7 +77,7 @@ Parses update route; this route should be expanded with the id of the previously
 **Example**:
 ```js
 baasicArticleFilesRouteService.streams.update.expand(
-    {id: '<path>'}
+    {id: '<filename>'}
 );               
 ```
 
