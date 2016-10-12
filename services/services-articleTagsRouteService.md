@@ -47,6 +47,46 @@ baasicArticleTagsRouteService.parse(
 ```
 
 
+### baasicArticleTagsRouteService.subscriptions.subscribe() 
+
+Parses subscribe route which must be expanded with id of the tag.
+
+
+**Example**:
+```js
+baasicArticleTagsRouteService.subscriptions.subscribe.expand(
+{id: '<tag-id>'}
+);   
+```
+
+
+### baasicArticleTagsRouteService.subscriptions.isSubscribed() 
+
+Parses isSubscribed route which must be expanded with subscriber id and the id of the tag.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.isSubscribed.expand({
+id: '<tag-id>', 
+subscriberId: '<subscriber-id>'
+});   
+```
+
+
+### baasicArticleTagsRouteService.subscriptions.unSubscribe() 
+
+Parses unSubscribe route which must be expanded with the id of the article.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.unSubscribe.expand(
+{id: '<tag-id>'}
+);                             
+```
+
+
 
 * * *
 

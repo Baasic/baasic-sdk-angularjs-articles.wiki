@@ -266,57 +266,6 @@ baasicArticleService.purge({})
 ```
 
 
-### baasicArticleService.subscriptions.statuses() 
-
-Contains a reference to valid list of article subscription statuses. It returns an object containing all article subscription statuses.
-
-
-**Example**:
-```js
-baasicArticleService.subscriptions.statuses.section;
-```
-
-
-### baasicArticleService.subscriptions.find() 
-
-Returns a promise that is resolved once the find action has been performed. Success response returns a list of article subscriber resources matching the given criteria.
-
-
-**Example**:
-```js
-baasicArticleService.subscriptions.find({
-pageNumber : 1,
-pageSize : 10,
-orderBy : '<field>',
-orderDirection : '<asc|desc>',
-search : '<search-phrase>'
-})
-.success(function (collection) {
-// perform success action here
-})
-.error(function (response, status, headers, config) {
-// perform error handling here
-});    
-```
-
-
-### baasicArticleService.subscriptions.get() 
-
-Returns a promise that is resolved once the get action has been performed. Success response returns the specified article subscriber resource.
-
-
-**Example**:
-```js
-baasicArticleService.subscriptions.get('<subscriber-id>')
-.success(function (data) {
-// perform success action here
-})
-.error(function (response, status, headers, config) {
-// perform error handling here
-});
-```
-
-
 ### baasicArticleService.subscriptions.articleModule.subscribe() 
 
 Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the article module.
@@ -324,7 +273,7 @@ Returns a promise that is resolved once the subscribe action has been performed.
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.articleModule.subscribe(user)
+baasicArticleService.subscriptions.articleModule.subscribe(data)
 .success(function (data) {
 // perform success action here
 })
@@ -341,7 +290,7 @@ Returns a promise that is resolved once the isSubscribed action has been perform
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.articleModule.isSubscribed(user)
+baasicArticleService.subscriptions.articleModule.isSubscribed(data)
 .success(function (data) {
 // perform success action here
 })
@@ -358,7 +307,7 @@ Returns a promise that is resolved once the unSubscribe action has been performe
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.articleModule.unSubscribe(user)
+baasicArticleService.subscriptions.articleModule.unSubscribe(data)
 .success(function (data) {
 // perform success action here
 })
@@ -419,14 +368,14 @@ baasicArticleService.subscriptions.article.unSubscribe(article, user)
 ```
 
 
-### baasicArticleService.subscriptions.tag.subscribe() 
+### baasicArticleService.subscriptions.commentReported.subscribe() 
 
-Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the specified article tag.
+Returns a promise that is resolved once the subscribe action has been performed.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.tag.subscribe(tag, user)
+baasicArticleService.subscriptions.commentReported.subscribe(data)
 .success(function (data) {
 // perform success action here
 })
@@ -436,14 +385,14 @@ baasicArticleService.subscriptions.tag.subscribe(tag, user)
 ```
 
 
-### baasicArticleService.subscriptions.tag.isSubscribed() 
+### baasicArticleService.subscriptions.commentReported.isSubscribed() 
 
-Returns a promise that is resolved once the isSubscribed action has been performed. This action checks if a user is subscribed to the specified article tag.
+Returns a promise that is resolved once the isSubscribed action has been performed.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.tag.isSubscribed(tag, user)
+baasicArticleService.subscriptions.commentReported.isSubscribed(data)
 .success(function (data) {
 // perform success action here
 })
@@ -453,14 +402,65 @@ baasicArticleService.subscriptions.tag.isSubscribed(tag, user)
 ```
 
 
-### baasicArticleService.subscriptions.tag.unSubscribe() 
+### baasicArticleService.subscriptions.commentReported.unSubscribe() 
 
-Returns a promise that is resolved once the unSubscribe action has been performed. This action unsubscribes a user from the specified article tag.
+Returns a promise that is commentReported once the unSubscribe action has been performed.
 
 
 **Example**:
 ```js
-baasicArticleService.subscriptions.tag.unSubscribe(tag, user)
+baasicArticleService.subscriptions.commentReported.unSubscribe(data)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.commentRequiresModeration.subscribe() 
+
+Returns a promise that is resolved once the subscribe action has been performed.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.commentRequiresModeration.subscribe(data)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.commentRequiresModeration.isSubscribed() 
+
+Returns a promise that is resolved once the isSubscribed action has been performed.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.commentRequiresModeration.isSubscribed(data)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleService.subscriptions.commentRequiresModeration.unSubscribe() 
+
+Returns a promise that is commentReported once the unSubscribe action has been performed.
+
+
+**Example**:
+```js
+baasicArticleService.subscriptions.commentRequiresModeration.unSubscribe(data)
 .success(function (data) {
 // perform success action here
 })

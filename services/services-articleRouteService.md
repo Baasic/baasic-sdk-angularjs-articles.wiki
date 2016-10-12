@@ -82,68 +82,146 @@ baasicArticleRouteService.parse(
 ```
 
 
-### baasicArticleRouteService.subscriptions.get() 
+### baasicArticleRouteService.subscriptions.articleModule.subscribe() 
 
-Parses get article subscriber route which can be expanded with additional options. Supported items are:- `id` - Id which uniquely identifies article subscriber resource that needs to be retrieved.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses article module subscribe route which doesn't support any additional options.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.get.expand({
-  id: '<subscriber-id>'
-});
+baasicArticleRouteService.subscriptions.articleModule.subscribe.expand({});   
 ```
 
 
-### baasicArticleRouteService.subscriptions.find() 
+### baasicArticleRouteService.subscriptions.articleModule.isSubscribed() 
 
-Parses find article subscribers route which can be expanded with additional options. Supported items are:- `searchQuery` - A string value used to identify article subscriber resources using the phrase search.- `statuses` - Comma separated list of article comment statuses that specify where search should be done (Allowed statuses: Section, Article and Tag).- `page` - A value used to set the page number, i.e. to retrieve certain article subscriber subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the article subscriber property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses article module isSubscribed route which must be expanded with subscriber Id
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.find.expand({
-  searchQuery: '<search-phrase>'
-});
+baasicArticleRouteService.subscriptions.articleModule.isSubscribed.expand({subscriberId: '<subscriber-id>'});   
 ```
 
 
-### baasicArticleRouteService.subscriptions.moduleSubscribe() 
+### baasicArticleRouteService.subscriptions.articleModule.unSubscribe() 
 
-Parses module subscribe route which must be expanded with the username or email of the subscriber.
+Parses article module unSubscribe route which doesn't support any additional options.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.articleModuleSubscribe.expand(
-    {username: '<userName>'}
+baasicArticleRouteService.subscriptions.articleModule.unSubscribe.expand({});   
+```
+
+
+### baasicArticleRouteService.subscriptions.article.subscribe() 
+
+Parses article subscribe route which must be expanded with id of the article.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.article.subscribe.expand(
+   {id: '<article-id>'}
 );   
 ```
 
 
-### baasicArticleRouteService.subscriptions.articleSubscribe() 
+### baasicArticleRouteService.subscriptions.article.isSubscribed() 
 
-Parses article subscribe route which must be expanded with the username or email of the subscriber.
+Parses article isSubscribed route which must be expanded with subscriber Id and the id of the article.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.articleSubscribe.expand(
-    {username: '<userName>'}
-);   
+baasicArticleRouteService.subscriptions.article.isSubscribed.expand({
+    id: '<article-id>', 
+    subscriberId: '<subscriber-id>'
+});   
 ```
 
 
-### baasicArticleRouteService.subscriptions.tagSubscribe() 
+### baasicArticleRouteService.subscriptions.articleModule.unSubscribe() 
 
-Parses article tags subscribe route which must be expanded with the username or email of the subscriber.
+Parses article unSubscribe route which must be expanded with the id of the article.
 
 
 **Example**:
 ```js
-baasicArticleRouteService.subscriptions.tagSubscribe.expand(
-    {username: '<userName>'}
-);   
+baasicArticleRouteService.subscriptions.article.unSubscribe.expand(
+   {id: '<article-id>'}
+);                             
+```
+
+
+### baasicArticleRouteService.subscriptions.commentReported.subscribe() 
+
+Parses commentReported subscribe route which doesn't support any additional options.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.commentReported.subscribe.expand({});
+```
+
+
+### baasicArticleRouteService.subscriptions.commentReported.isSubscribed() 
+
+Parses commentReported isSubscribed route which must be expanded with subscriber Id.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.article.isSubscribed.expand({ 
+    subscriberId: '<subscriber-id>'
+});   
+```
+
+
+### baasicArticleRouteService.subscriptions.commentReported.unSubscribe() 
+
+Parses commentReported unSubscribe route which doesn't support any additional options.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.article.unSubscribe.expand({})
+```
+
+
+### baasicArticleRouteService.subscriptions.commentRequiresModeration.subscribe() 
+
+Parses commentRequiresModeration subscribe route which doesn't support any additional options.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.commentRequiresModeration.subscribe.expand({});
+```
+
+
+### baasicArticleRouteService.subscriptions.commentRequiresModeration.isSubscribed() 
+
+Parses commentRequiresModeration isSubscribed route which must be expanded with subscriber Id.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.commentRequiresModeration.isSubscribed.expand({ 
+    subscriberId: '<subscriber-id>'
+});   
+```
+
+
+### baasicArticleRouteService.subscriptions.commentRequiresModeration.unSubscribe() 
+
+Parses commentRequiresModeration unSubscribe route which doesn't support any additional options.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.commentRequiresModeration.unSubscribe.expand({})
 ```
 
 
@@ -396,8 +474,8 @@ Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/r
 **Example**:
 ```js
 baasicArticleRouteService.files.parse(
-  '<route>/{?embed,fields,options}').expand({
-  embed : '<embedded-resource>'
+'<route>/{?embed,fields,options}').expand({
+embed : '<embedded-resource>'
 });
 ```
 
@@ -410,10 +488,10 @@ Parses find route which should be expanded with articleId additionally it can be
 **Example**:
 ```js
 baasicArticleRouteService.files.find.expand(
-    {
-        articleId: '<article-id>',
-        searchQuery: '<search-phrase>'
-    }
+{
+    articleId: '<article-id>',
+    searchQuery: '<search-phrase>'
+}
 );               
 ```
 
@@ -426,10 +504,10 @@ Parses get route; this route should be expanded with the Id of the file resource
 **Example**:
 ```js
 baasicArticleRouteService.get.expand(
-    {
-        articleId: '<article-id>',
-        id: '<file-id>'
-    }
+{
+    articleId: '<article-id>',
+    id: '<file-id>'
+}
 );               
 ```
 
@@ -467,10 +545,10 @@ Parses get route; this route should be expanded with id of desired file stream a
 **Example**:
 ```js
 baasicArticleRouteService.streams.get.expand(
-    {
-        id: '<filename>',
-        articleId: '<article-id>'
-    },
+{
+    id: '<filename>',
+    articleId: '<article-id>'
+},
 );               
 ```
 
@@ -483,10 +561,10 @@ Parses create route; this route should be expanded with the filename which indic
 **Example**:
 ```js
 baasicArticleRouteService.streams.create.expand(
-    {
-        filename: '<filename>',
-        articleId: '<article-id>'
-    }
+{
+    filename: '<filename>',
+    articleId: '<article-id>'
+}
 );               
 ```
 
@@ -499,10 +577,10 @@ Parses update route; this route should be expanded with the id of the previously
 **Example**:
 ```js
 baasicArticleRouteService.streams.update.expand(
-    {
-        id: '<filename>',
-        articleId: '<article-id>'
-    }
+{
+    id: '<filename>',
+    articleId: '<article-id>'
+}
 );               
 ```
 
