@@ -1,6 +1,6 @@
 # baasicArticleTagsRouteService
 
-Baasic Article Tags Route Service provides Baasic route templates which can be expanded to Baasic REST URIs. Various services can use Baasic Article Tags Route Service to obtain a needed routes while other routes will be obtained through HAL. By convention, all route services  use the same function names as their corresponding services.
+Baasic Article Tags Route Service provides Baasic route templates which can be expanded to Baasic REST URIs. Various services can use Baasic Article Tags Route Service to obtain needed routes while other routes will be obtained through HAL. By convention, all route services  use the same function names as their corresponding services.
 
 
 
@@ -47,6 +47,46 @@ baasicArticleTagsRouteService.parse(
 ```
 
 
+### baasicArticleTagsRouteService.subscriptions.subscribe() 
+
+Parses subscribe route which must be expanded with id of the tag.
+
+
+**Example**:
+```js
+baasicArticleTagsRouteService.subscriptions.subscribe.expand(
+{id: '<tag-id>'}
+);   
+```
+
+
+### baasicArticleTagsRouteService.subscriptions.isSubscribed() 
+
+Parses isSubscribed route which must be expanded with subscriber id and the id of the tag.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.isSubscribed.expand({
+id: '<tag-id>', 
+subscriberId: '<subscriber-id>'
+});   
+```
+
+
+### baasicArticleTagsRouteService.subscriptions.unSubscribe() 
+
+Parses unSubscribe route which must be expanded with the id of the article.
+
+
+**Example**:
+```js
+baasicArticleRouteService.subscriptions.unSubscribe.expand(
+{id: '<tag-id>'}
+);                             
+```
+
+
 
 * * *
 
@@ -55,9 +95,9 @@ baasicArticleTagsRouteService.parse(
  - [URI Template](https://github.com/Baasic/uritemplate-js) syntax enables expanding the Baasic route templates to Baasic REST URIs providing it with an object that contains URI parameters.
  - All end-point objects are transformed by the associated route service.
 
-*(c) 2015 Mono*
 
-**Author:** Mono
 
-**License:** MIT 
+
+
+
 

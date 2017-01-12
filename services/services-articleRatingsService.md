@@ -1,10 +1,31 @@
 # baasicArticleRatingsService
 
-Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API end-points. `baasicArticleRatingsService` functions enable performing standard CRUD operations directly on article rating resources, whereas the `baasicArticleService` functions allow management between article and article rating. In order to obtain a needed routes `baasicArticleRatingsService` uses `baasicArticleRatingsRouteService`.
+Baasic Article Ratings Service provides an easy way to consume Baasic Article Ratings REST API end-points. `baasicArticleRatingsService` functions enable performing standard CRUD operations directly on article rating resources, whereas the `baasicArticleService` functions allow management between article and article rating. In order to obtain needed routes `baasicArticleRatingsService` uses `baasicArticleRatingsRouteService`.
 
 
 
 * * *
+
+### baasicArticleRatingsService.create() 
+
+Returns a promise that is resolved once the create article rating action has been performed; this action creates a new rating for an article.
+
+
+**Example**:
+```js
+baasicArticleRatingsService.create({
+articleId : '<article-id>',
+rating : 5,
+userId : '<user-id>'
+})
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
 
 ### baasicArticleRatingsService.find() 
 
@@ -131,9 +152,9 @@ baasicArticleRatingsService.routeService.get.expand(expandObject);
  - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
  - All end-point objects are transformed by the associated route service.
 
-*(c) 2015 Mono*
 
-**Author:** Mono
 
-**License:** MIT 
+
+
+
 

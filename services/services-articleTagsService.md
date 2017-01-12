@@ -1,6 +1,6 @@
 # baasicArticleTagsService
 
-Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API end-points. `baasicArticleTagsService` functions enable performing standard CRUD operations directly on article tag resources, whereas the `baasicArticleService` functions allow management between article and article tag. In order to obtain a needed routes `baasicArticleTagsService` uses `baasicArticleTagsRouteService`.
+Baasic Article Tags Service provides an easy way to consume Baasic Article Tags REST API end-points. `baasicArticleTagsService` functions enable performing standard CRUD operations directly on article tag resources, whereas the `baasicArticleService` functions allow management between article and article tag. In order to obtain needed routes `baasicArticleTagsService` uses `baasicArticleTagsRouteService`.
 
 
 
@@ -14,17 +14,17 @@ Returns a promise that is resolved once the find action has been performed. Succ
 **Example**:
 ```js
 baasicArticleTagsService.find({
-  pageNumber : 1,
-  pageSize : 10,
-  orderBy : '<field>',
-  orderDirection : '<asc|desc>',
-  search : '<search-phrase>'
+ pageNumber : 1,
+ pageSize : 10,
+ orderBy : '<field>',
+ orderDirection : '<asc|desc>',
+ search : '<search-phrase>'
 })
 .success(function (collection) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });    
 ```
 
@@ -38,10 +38,10 @@ Returns a promise that is resolved once the get action has been performed. Succe
 ```js
 baasicArticleTagsService.get('<articleTag-id>')
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });
 ```
 
@@ -61,10 +61,10 @@ var uri = params['model'].links('put').href;
 articleTag.tag = '<new-tag>';
 baasicArticleTagsService.update(articleTag)
 .success(function (data) {
-  // perform success action here
+ // perform success action here
 })
 .error(function (response, status, headers, config) {
-  // perform error handling here
+ // perform error handling here
 });
 ```
 
@@ -102,6 +102,57 @@ baasicArticleTagsService.routeService.get.expand(expandObject);
 ```
 
 
+### baasicArticleTagsService.subscriptions.subscribe() 
+
+Returns a promise that is resolved once the subscribe action has been performed. This action subscribes an user to the specified tag.
+
+
+**Example**:
+```js
+baasicArticleTagsService.subscriptions.subscribe(tag, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleTagsService.subscriptions.isSubscribed() 
+
+Returns a promise that is resolved once the isSubscribed action has been performed. This action checks if a user is subscribed to the specified tag.
+
+
+**Example**:
+```js
+baasicArticleTagsService.subscriptions.isSubscribed(tag, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
+### baasicArticleTagsService.subscriptions.unSubscribe() 
+
+Returns a promise that is resolved once the unSubscribe action has been performed. This action unsubscribes a user from the specified tag.
+
+
+**Example**:
+```js
+baasicArticleTagsService.subscriptions.unSubscribe(tag, user)
+.success(function (data) {
+// perform success action here
+})
+.error(function (response, status, headers, config) {
+// perform error handling here
+});
+```
+
+
 
 * * *
 
@@ -109,9 +160,9 @@ baasicArticleTagsService.routeService.get.expand(expandObject);
  - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
  - All end-point objects are transformed by the associated route service.
 
-*(c) 2015 Mono*
 
-**Author:** Mono
 
-**License:** MIT 
+
+
+
 
